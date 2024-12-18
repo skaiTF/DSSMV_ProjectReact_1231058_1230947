@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { View, Text, FlatList, StyleSheet } from 'react-native';
+import { View, Text, FlatList, StyleSheet, Button } from 'react-native';
 import { getExercises } from '@/api/exerciseDB';
+import { addFavorite } from '@/api/restDB';
 
 export default function Tab() {
   const [exercises, setExercises] = useState([]);
@@ -18,6 +19,20 @@ export default function Tab() {
     fetchExercises();
   }, []);
 
+  const handleAddFavorite = async (exercise) => {
+    try {
+      const favoriteExercise = {
+        name: exercise.name,
+        bodyPart: exercise.bodyPart,
+        equipment: exercise.equipment,
+      };
+      await addFavorite(favoriteExercise);
+      alert('Exercise added to favorites!');
+    } catch (error) {
+      console.error('Failed to add favorite:', error);
+    }
+  };
+
   return (
     <View style={styles.container}>
       <FlatList
@@ -28,6 +43,7 @@ export default function Tab() {
             <Text style={styles.title}>{item.name}</Text>
             <Text>{item.bodyPart}</Text>
             <Text>{item.equipment}</Text>
+            <Button title="Add to Favorites" onPress={() => handleAddFavorite(item)} />
           </View>
         )}
       />
