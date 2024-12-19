@@ -82,3 +82,26 @@ export async function addTrainingPlan(trainingPlan: TrainingPlan) {
     throw error;
   }
 }
+
+export async function getFavorites() {
+  try {
+    const response = await apiClient.get('/rest/favoritos');
+    return response.data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      console.error('Error fetching favorite exercisess:', error.response?.data || error.message);
+    }
+    throw error;
+  }
+}
+export async function removeFavorite(id: string) {
+  try {
+    const response = await apiClient.delete(`/rest/favoritos/${id}`);
+    return response.data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      console.error('Error removing favorite:', error.response?.data || error.message);
+    }
+    throw error;
+  }
+}
