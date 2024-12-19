@@ -1,7 +1,13 @@
 import axios from 'axios';
 
-const API_URL = 'https://moveit-fc53.restdb.io/';
-const API_KEY = 'a00e231be8fa19c7ae97b193dc93b5c3c8ef0';
+// db1
+//const API_URL = 'https://moveit-fc53.restdb.io/';
+//const API_KEY = 'a00e231be8fa19c7ae97b193dc93b5c3c8ef0';
+
+// db2
+const API_URL = 'https://moveit2-1053.restdb.io/';
+const API_KEY = '4279c96f5f584778156f1429daa54471495c6';
+
 
 const apiClient = axios.create({
   baseURL: API_URL,
