@@ -24,6 +24,7 @@ interface Exercise {
 
 // Estrutura dos planos de treino
 interface TrainingPlan {
+  id: string;
   userId: string;
   name: string;
   exercises: Exercise[];
@@ -51,30 +52,6 @@ export async function addFavorite(exercise: Exercise) {
   }
 }
 
-export async function getFavorites() {
-  try {
-    const response = await apiClient.get('/rest/favoritos');
-    return response.data;
-  } catch (error) {
-    if (axios.isAxiosError(error)) {
-      console.error('Error fetching favorite exercisess:', error.response?.data || error.message);
-    }
-    throw error;
-  }
-}
-
-export async function removeFavorite(id: string) {
-  try {
-    const response = await apiClient.delete(`/rest/favoritos/${id}`);
-    return response.data;
-  } catch (error) {
-    if (axios.isAxiosError(error)) {
-      console.error('Error removing favorite:', error.response?.data || error.message);
-    }
-    throw error;
-  }
-}
-
 export async function getTrainingPlans() {
   try {
     const response = await apiClient.get('/rest/planosdetreino');
@@ -91,12 +68,12 @@ export async function addTrainingPlan(trainingPlan: TrainingPlan) {
   try {
     console.log('Adding training plan:', trainingPlan);
 
-    const { userId, name, exercises, createdAt } = trainingPlan;
-    if (!userId || !name || !exercises || !createdAt) {
+    const { id, userId, name, exercises, createdAt } = trainingPlan;
+    if (!id || !userId || !name || !exercises || !createdAt) {
       throw new Error('Invalid training plan data');
     }
 
-    const response = await apiClient.post('/reste/planosdetreino', { userId, name, exercises, createdAt });
+    const response = await apiClient.post('/reste/planosdetreino', { id, userId, name, exercises, createdAt });
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error)) {
