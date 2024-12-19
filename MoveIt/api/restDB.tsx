@@ -22,6 +22,14 @@ interface Exercise {
   gifUrl: string;
 }
 
+// Estrutura dos planos de treino
+interface TrainingPlan {
+  userId: string;
+  name: string;
+  exercises: Exercise[];
+  createdAt: string; // ISO date
+}
+
 export async function addFavorite(exercise: Exercise) {
   try {
     console.log('Adding favorite:', exercise);
@@ -38,6 +46,37 @@ export async function addFavorite(exercise: Exercise) {
   } catch (error) {
     if (axios.isAxiosError(error)) {
       console.error('Error adding favorite:', error.response?.data || error.message);
+    }
+    throw error;
+  }
+}
+
+export async function getTrainingPlans() {
+  try {
+    const response = await apiClient.get('/rest/planosdetreino');
+    return response.data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      console.error('Error fetching training plans:', error.response?.data || error.message);
+    }
+    throw error;
+  }
+}
+
+export async function addTrainingPlan(trainingPlan: TrainingPlan) {
+  try {
+    console.log('Adding training plan:', trainingPlan);
+
+    const { userId, name, exercises, createdAt } = trainingPlan;
+    if (!userId || !name || !exercises || !createdAt) {
+      throw new Error('Invalid training plan data');
+    }
+
+    const response = await apiClient.post('/reste/planosdetreino', { userId, name, exercises, createdAt });
+    return response.data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      console.error('Error adding training plan:', error.response?.data || error.message);
     }
     throw error;
   }
