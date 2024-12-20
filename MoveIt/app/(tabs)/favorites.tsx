@@ -2,6 +2,8 @@ import { useEffect, useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { getFavorites, removeFavorite } from '@/api/restDB';
 import { View, Text, FlatList, StyleSheet, Button } from 'react-native';
+import { Image } from 'expo-image';
+
 
 export default function Tab() {
   interface Favorite {
@@ -58,6 +60,7 @@ export default function Tab() {
             <Text style={styles.title}>{item.name}</Text>
             <Text>{item.bodyPart}</Text>
             <Text>{item.equipment}</Text>
+            <Image source={{ uri: item.gifUrl }} style={styles.gif} />
             <Button title="Remove from Favorites" onPress={() => handleRemoveFavorite(index)} />
           </View>
         )}
@@ -84,5 +87,11 @@ const styles = StyleSheet.create({
   },
   text: {
     color: '#fff',
+  },
+  gif: {
+    width: '100%',
+    height: 200,
+    resizeMode: 'contain',
+    marginVertical: 8,
   },
 });

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { View, Text, FlatList, StyleSheet, Button } from 'react-native';
+import { Image } from 'expo-image';
 import { getExercises } from '@/api/exerciseDB';
 import { addFavorite } from '@/api/restDB';
 
 export default function Tab() {
-  // definir estrutura do objeto exercicio usando uma interface do typescript. impõe estrutura especifica para o objeto
   interface Exercise {
     id: string;
     name: string;
@@ -38,19 +38,9 @@ export default function Tab() {
     fetchExercises();
   }, []);
 
-  const handleAddFavorite = async (exercise: { name: string; target: string; bodyPart: string; secondaryMuscles: string; equipment: string; instructions: string; gifUrl: string }) => {
+  const handleAddFavorite = async (exercise: Exercise) => {
     try {
-      // criar objeto favoriteExercise para depois passar à função addFavorite() que adiciona a entrada à restDB
-      const favoriteExercise = {
-        name: exercise.name,
-        target: exercise.target,
-        bodyPart: exercise.bodyPart,
-        secondaryMuscles: exercise.secondaryMuscles,
-        equipment: exercise.equipment,
-        instructions: exercise.instructions,
-        gifUrl: exercise.gifUrl
-      };
-      await addFavorite(favoriteExercise);
+      await addFavorite(exercise);
       alert('Exercise added to favorites!');
     } catch (error) {
       console.error('Failed to add favorite:', error);
@@ -58,7 +48,6 @@ export default function Tab() {
   };
 
   return (
-    // define cada entrada da lista de exercício e o botão para adicionar aos favoritos
     <View style={styles.container}>
       <FlatList
         data={exercises}
@@ -68,6 +57,7 @@ export default function Tab() {
             <Text style={styles.title}>{item.name}</Text>
             <Text>{item.bodyPart}</Text>
             <Text>{item.equipment}</Text>
+            <Image source={{ uri: item.gifUrl }} style={styles.gif} />
             <Button title="Add to Favorites" onPress={() => handleAddFavorite(item)} />
           </View>
         )}
@@ -94,5 +84,11 @@ const styles = StyleSheet.create({
   },
   text: {
     color: '#fff',
+  },
+  gif: {
+    width: '100%',
+    height: 200,
+    resizeMode: 'contain',
+    marginVertical: 8,
   },
 });
