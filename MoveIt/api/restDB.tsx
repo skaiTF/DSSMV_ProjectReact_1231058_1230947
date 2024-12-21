@@ -31,10 +31,9 @@ interface Exercise {
 // Estrutura dos planos de treino
 interface TrainingPlan {
   id: string;
-  userId: string;
   name: string;
   exercises: Exercise[];
-  createdAt: string; // ISO date
+  rest: string; // ISO date
 }
 
 export async function addFavorite(exercise: Exercise) {
@@ -74,12 +73,12 @@ export async function addTrainingPlan(trainingPlan: TrainingPlan) {
   try {
     console.log('Adding training plan:', trainingPlan);
 
-    const { id, userId, name, exercises, createdAt } = trainingPlan;
-    if (!id || !userId || !name || !exercises || !createdAt) {
+    const { id, name, exercises, rest } = trainingPlan;
+    if (!id || !name || !exercises || rest) {
       throw new Error('Invalid training plan data');
     }
 
-    const response = await apiClient.post('/reste/planosdetreino', { id, userId, name, exercises, createdAt });
+    const response = await apiClient.post('/reste/planosdetreino', { id, name, exercises, rest });
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error)) {

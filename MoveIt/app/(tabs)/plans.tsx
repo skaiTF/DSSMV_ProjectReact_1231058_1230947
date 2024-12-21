@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useCallback } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { getTrainingPlans } from '@/api/restDB';
@@ -17,24 +18,27 @@ export default function Tab() {
 
   interface TrainingPlan {
     id: string;
-    userId: string;
     name: string;
     exercises: Exercise[];
+    rest: string;
   }
 
   const [trainingPlans, setTrainingPlans] = useState<TrainingPlan[]>([]);
 
-  useEffect(() => {
-    async function fetchTrainingPlans() {
-      try {
-        const trainingPlanData = await getTrainingPlans();
-        setTrainingPlans(trainingPlanData);
-      } catch (error) {
-        console.error('Failed to fetch training plans:', error);
-      }
+  const fetchTrainingPlans = async () => {
+    try {
+      const trainingPlanData = await getTrainingPlans();
+      setTrainingPlans(trainingPlanData);
+    } catch (error) {
+      console.error('Failed to fetch training plans:', error);
     }
-    fetchTrainingPlans();
-  }, []);
+  }
+
+  useFocusEffect(
+    useCallback(() => {
+      fetchTrainingPlans();
+    }, [])
+  );
 
   return (
     <View style={styles.container}>
