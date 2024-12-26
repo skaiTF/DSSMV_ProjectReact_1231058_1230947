@@ -1,0 +1,16 @@
+@startuml
+package "Android Device" {
+    [App Client]
+}
+
+package "Server 1" {
+    [RestDB Api]
+}
+
+package "Server 2" {
+    [Exercise DB]
+}
+
+[App Client] --> [RestDB Api]
+[App Client] --> [Exercise DB]
+@enduml

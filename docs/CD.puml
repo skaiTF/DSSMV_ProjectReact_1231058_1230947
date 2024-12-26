@@ -1,0 +1,67 @@
+@startuml
+hide empty members
+skinparam classAttributeIconSize 0
+hide circle
+
+class RestDBApiClient {
+    + addFavorite(exercise: Exercise)
+    + getTrainingPlans()
+    + addTrainingPlan(trainingPlan: TrainingPlan)
+    + getFavorites()
+    + removeFavorite(id: string)
+}
+
+class ExerciseDBApiClient {
+    + checkStatus()
+    + getExercises(limit: number)
+}
+
+class Exercise {
+    - id: string
+    - name: string
+    - target: string
+    - bodyPart: string
+    - secondaryMuscles: string
+    - equipment: string
+    - instructions: string
+    - gifUrl: string
+}
+
+class TrainingPlan {
+    - id: string
+    - name: string
+    - exercises: Exercise[]
+    - rest: string
+}
+
+class FavoritesTab {
+    - favorites: Exercise[]
+    + fetchFavorites()
+    + handleRemoveFavorite(index: number)
+}
+
+class HomeTab {
+    - exercises: Exercise[]
+    + fetchExercises()
+    + handleAddFavorite(exercise: Exercise)
+}
+
+class PlansTab {
+    - trainingPlans: TrainingPlan[]
+    + fetchTrainingPlans()
+}
+
+class AppLayout {
+    + fetchStatus()
+}
+
+RestDBApiClient --> Exercise
+RestDBApiClient --> TrainingPlan
+ExerciseDBApiClient --> Exercise
+FavoritesTab --o RestDBApiClient
+HomeTab --o RestDBApiClient
+HomeTab --o ExerciseDBApiClient
+PlansTab --o RestDBApiClient
+AppLayout --o ExerciseDBApiClient
+TrainingPlan --* Exercise
+@enduml

@@ -1,0 +1,37 @@
+@startuml
+'https://plantuml.com/class-diagram
+hide empty members
+skinparam classAttributeIconSize 0
+hide circle
+hide methods
+
+' Domain Classes
+class App {
+    - Name
+}
+
+class Exercises {
+    - Id
+    - Name
+    - Target 
+    - Body Part 
+    - Secondary Muscles
+    - Equipment 
+    - Instructions
+    - Gif Url
+}
+
+class "Training plans" as plans {
+    - Id
+    - Name 
+    - Exercises 
+    - Rest 
+}
+
+
+
+' Associations
+App "1" -down- "1..*" Exercises : offers >
+App "1" -left- "0..*" plans : defines >
+plans "1" -right- "1..*" Exercises : contains >
+@enduml

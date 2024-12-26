@@ -1,0 +1,28 @@
+@startuml
+'https://plantuml.com/use-case-diagram
+
+title Use Case Diagram
+
+left to right direction
+
+:User: as user
+
+package "App" {
+(UC01 - Get all exercises) as (GetExercises)
+(UC02 - Get an exercise) as (GetExercise)
+(UC03 - Get all training plans) as (GetPlans)
+(UC04 - Get a training plan) as (GetPlan)
+(UC05 - Create a training plan) as (CreatePlan)
+(UC06 - Edit a training plan) as (EditPlan)
+(UC07 - Delete a training plan) as (DeletePlan)
+}
+
+user --> (GetExercises)
+user --> (GetExercise)
+user --> (GetPlans)
+user --> (GetPlan)
+user --> (CreatePlan)
+user --> (EditPlan)
+user --> (DeletePlan)
+
+@enduml
