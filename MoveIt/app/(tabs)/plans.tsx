@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, FlatList } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { getTrainingPlans } from '@/api/restDB';
 
@@ -34,6 +34,13 @@ export default function Tab() {
     }
   }
 
+  const formatRestTime = (rest: string) => {
+    const date = new Date(rest);
+    const minutes = String(date.getUTCMinutes()).padStart(2, '0');
+    const seconds = String(date.getUTCSeconds()).padStart(2, '0');
+    return `${minutes}:${seconds}`;
+  }
+
   useFocusEffect(
     useCallback(() => {
       fetchTrainingPlans();
@@ -42,9 +49,18 @@ export default function Tab() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Tab [Plans]</Text>
-      <TouchableOpacity style={styles.fab} onPress={() => alert('Adicionar plano de treino!')}
-      >
+      <FlatList
+        data={trainingPlans}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View style={styles.trainingPlanContainer}>
+            <Text style={styles.trainingPlanName}>{item.name}</Text>
+            <Text>Rest: {item.rest}</Text>
+            <Text>Exercises: {JSON.stringify(item.exercises, null, 2)}</Text>
+          </View>
+        )}
+      />
+      <TouchableOpacity style={styles.fab} onPress={() => alert('Adicionar plano de treino!')}>
         <Ionicons name="add" size={30} color="white" />
       </TouchableOpacity>
     </View>
@@ -54,8 +70,7 @@ export default function Tab() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    padding: 16,
     backgroundColor: '#25292e',
   },
   text: {
@@ -65,7 +80,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 20,
     right: 20,
-    backgroundColor: 'orange',
+    backgroundColor: '#f9c2ff',
     width: 60,
     height: 60,
     borderRadius: 30,
@@ -79,5 +94,15 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
     elevation: 5,
+  },
+  trainingPlanContainer: {
+    padding: 16,
+    marginVertical: 8,
+    backgroundColor: '#f9c2ff',
+  },
+  trainingPlanName: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#fff',
   },
 });
