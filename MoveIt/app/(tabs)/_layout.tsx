@@ -40,14 +40,14 @@ export default function TabLayout() {
         name="createPlan"
         options={{
           title: 'Create Plan',
-          tabBarButton: () => null, // Hide from tab bar
+          href: null,
         }}
       />
       <Tabs.Screen
         name="planDetails"
         options={{
           title: 'Plan Details',
-          tabBarButton: () => null, // Hide from tab bar
+          href: null,
         }}
       />
     </Tabs>
