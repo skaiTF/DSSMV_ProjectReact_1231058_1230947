@@ -1,0 +1,59 @@
+// MoveIt/app/(tabs)/planDetails.tsx
+import React from 'react';
+import { View, Text, StyleSheet, FlatList, Button } from 'react-native';
+import { useRoute } from '@react-navigation/native';
+import { Image } from 'expo-image';
+
+export default function PlanDetails() {
+  const route = useRoute();
+  const { plan } = route.params;
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>{plan.name}</Text>
+      <Text>Rest Time: {plan.rest} seconds</Text>
+      <FlatList
+        data={plan.exercises}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View style={styles.item}>
+            <Text style={styles.exerciseTitle}>{item.name}</Text>
+            <Text>{item.bodyPart}</Text>
+            <Text>{item.equipment}</Text>
+            <Image source={{ uri: item.gifUrl }} style={styles.gif} />
+          </View>
+        )}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 16,
+    backgroundColor: '#25292e',
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#fff',
+    marginBottom: 16,
+  },
+  item: {
+    padding: 16,
+    marginVertical: 8,
+    backgroundColor: '#f9c2ff',
+  },
+  exerciseTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#fff',
+  },
+  gif: {
+    width: '100%',
+    height: 200,
+    resizeMode: 'contain',
+    marginVertical: 8,
+  },
+});

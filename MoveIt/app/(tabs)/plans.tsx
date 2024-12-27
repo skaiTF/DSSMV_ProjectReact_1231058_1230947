@@ -1,29 +1,13 @@
+// MoveIt/app/(tabs)/plans.tsx
 import React, { useState, useCallback } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { View, Text, StyleSheet, TouchableOpacity, FlatList } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { getTrainingPlans } from '@/api/restDB';
 
 export default function Tab() {
-  interface Exercise {
-    id: string;
-    name: string;
-    target: string;
-    bodyPart: string;
-    secondaryMuscles: string;
-    equipment: string;
-    instructions: string;
-    gifUrl: string;
-  }
-
-  interface TrainingPlan {
-    id: string;
-    name: string;
-    exercises: Exercise[];
-    rest: string;
-  }
-
-  const [trainingPlans, setTrainingPlans] = useState<TrainingPlan[]>([]);
+  const navigation = useNavigation();
+  const [trainingPlans, setTrainingPlans] = useState([]);
 
   const fetchTrainingPlans = async () => {
     try {
@@ -32,14 +16,7 @@ export default function Tab() {
     } catch (error) {
       console.error('Failed to fetch training plans:', error);
     }
-  }
-
-  const formatRestTime = (rest: string) => {
-    const date = new Date(rest);
-    const minutes = String(date.getUTCMinutes()).padStart(2, '0');
-    const seconds = String(date.getUTCSeconds()).padStart(2, '0');
-    return `${minutes}:${seconds}`;
-  }
+  };
 
   useFocusEffect(
     useCallback(() => {
@@ -47,20 +24,25 @@ export default function Tab() {
     }, [])
   );
 
+  const handlePlanPress = (plan) => {
+    navigation.navigate('planDetails', { plan });
+  };
+
   return (
     <View style={styles.container}>
       <FlatList
         data={trainingPlans}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <View style={styles.trainingPlanContainer}>
-            <Text style={styles.trainingPlanName}>{item.name}</Text>
-            <Text>Rest: {item.rest}</Text>
-            <Text>Exercises: {JSON.stringify(item.exercises, null, 2)}</Text>
-          </View>
+          <TouchableOpacity onPress={() => handlePlanPress(item)}>
+            <View style={styles.trainingPlanContainer}>
+              <Text style={styles.trainingPlanName}>{item.name}</Text>
+              <Text>Rest: {item.rest}</Text>
+            </View>
+          </TouchableOpacity>
         )}
       />
-      <TouchableOpacity style={styles.fab} onPress={() => alert('Adicionar plano de treino!')}>
+      <TouchableOpacity style={styles.fab} onPress={() => navigation.navigate('createPlan')}>
         <Ionicons name="add" size={30} color="white" />
       </TouchableOpacity>
     </View>
@@ -72,9 +54,6 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 16,
     backgroundColor: '#25292e',
-  },
-  text: {
-    color: '#fff',
   },
   fab: {
     position: 'absolute',

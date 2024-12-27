@@ -8,7 +8,6 @@ import axios from 'axios';
 const API_URL = 'https://moveit2-1053.restdb.io/';
 const API_KEY = '4279c96f5f584778156f1429daa54471495c6';
 
-
 const apiClient = axios.create({
   baseURL: API_URL,
   headers: {
@@ -22,9 +21,9 @@ interface Exercise {
   name: string;
   target: string;
   bodyPart: string;
-  secondaryMuscles: string;
+  secondaryMuscles: string[];
   equipment: string;
-  instructions: string;
+  instructions: string[];
   gifUrl: string;
 }
 
@@ -74,11 +73,11 @@ export async function addTrainingPlan(trainingPlan: TrainingPlan) {
     console.log('Adding training plan:', trainingPlan);
 
     const { id, name, exercises, rest } = trainingPlan;
-    if (!id || !name || !exercises || rest) {
+    if (!id || !name || !exercises || !rest) {
       throw new Error('Invalid training plan data');
     }
 
-    const response = await apiClient.post('/reste/planosdetreino', { id, name, exercises, rest });
+    const response = await apiClient.post('/rest/planosdetreino', { id, name, exercises, rest });
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error)) {
