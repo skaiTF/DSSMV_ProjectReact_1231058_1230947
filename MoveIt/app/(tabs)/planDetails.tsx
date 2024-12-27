@@ -1,6 +1,6 @@
 // MoveIt/app/(tabs)/planDetails.tsx
 import React from 'react';
-import { View, Text, StyleSheet, FlatList, Button } from 'react-native';
+import { View, Text, StyleSheet, FlatList } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import { Image } from 'expo-image';
 
@@ -8,10 +8,14 @@ export default function PlanDetails() {
   const route = useRoute();
   const { plan } = route.params;
 
+  // Convert rest time from m:ss format to seconds
+  const [minutes, seconds] = plan.rest.split(':').map(Number);
+  const restTimeInSeconds = minutes * 60 + seconds;
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>{plan.name}</Text>
-      <Text>Rest Time: {plan.rest} seconds</Text>
+      <Text style={styles.restTime}>Rest Time: {restTimeInSeconds} seconds</Text>
       <FlatList
         data={plan.exercises}
         keyExtractor={(item) => item.id}
@@ -37,6 +41,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: 'bold',
+    color: '#fff',
+    marginBottom: 16,
+  },
+  restTime: {
+    fontSize: 18,
     color: '#fff',
     marginBottom: 16,
   },

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, FlatList, Button, TextInput } from 'react-native';
+import Slider from '@react-native-community/slider';
 import { getExercises } from '@/api/exerciseDB';
 import { addTrainingPlan } from '@/api/restDB';
 
@@ -7,7 +8,7 @@ export default function CreatePlan() {
   const [exercises, setExercises] = useState([]);
   const [selectedExercises, setSelectedExercises] = useState([]);
   const [planName, setPlanName] = useState('');
-  const [restTime, setRestTime] = useState('');
+  const [restTime, setRestTime] = useState(0);
 
   useEffect(() => {
     async function fetchExercises() {
@@ -26,11 +27,17 @@ export default function CreatePlan() {
   };
 
   const handleCreatePlan = async () => {
+    const minutes = Math.floor(restTime / 60);
+    const seconds = restTime % 60;
+    const formattedRestTime = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+
+    console.log('Formatted Rest Time:', formattedRestTime); // Debugging line
+
     const newPlan = {
       id: Date.now().toString(),
       name: planName,
       exercises: selectedExercises,
-      rest: restTime,
+      rest: formattedRestTime, // Save rest time in m:ss format
     };
 
     try {
@@ -49,12 +56,14 @@ export default function CreatePlan() {
         value={planName}
         onChangeText={setPlanName}
       />
-      <TextInput
-        style={styles.input}
-        placeholder="Rest Time (in seconds)"
+      <Text style={styles.label}>Rest Time: {Math.floor(restTime / 60)}:{restTime % 60 < 10 ? '0' : ''}{restTime % 60}</Text>
+      <Slider
+        style={styles.slider}
+        minimumValue={0}
+        maximumValue={600} // 10 minutes max
+        step={1}
         value={restTime}
-        onChangeText={setRestTime}
-        keyboardType="numeric"
+        onValueChange={setRestTime}
       />
       <FlatList
         data={exercises}
@@ -81,6 +90,14 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     padding: 8,
     marginVertical: 8,
+  },
+  label: {
+    color: '#fff',
+    marginVertical: 8,
+  },
+  slider: {
+    width: '100%',
+    height: 40,
   },
   item: {
     padding: 16,

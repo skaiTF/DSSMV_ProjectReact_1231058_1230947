@@ -1,9 +1,9 @@
 // MoveIt/app/(tabs)/plans.tsx
 import React, { useState, useCallback } from 'react';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { View, Text, StyleSheet, TouchableOpacity, FlatList } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, FlatList, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { getTrainingPlans } from '@/api/restDB';
+import { getTrainingPlans, deleteTrainingPlan } from '@/api/restDB';
 
 export default function Tab() {
   const navigation = useNavigation();
@@ -15,6 +15,22 @@ export default function Tab() {
       setTrainingPlans(trainingPlanData);
     } catch (error) {
       console.error('Failed to fetch training plans:', error);
+    }
+  };
+
+  const handleDeletePlan = async (planId) => {
+    if (!planId || planId.length !== 24) {
+      Alert.alert('Error', 'Invalid plan ID.');
+      return;
+    }
+
+    try {
+      await deleteTrainingPlan(planId);
+      setTrainingPlans((prevPlans) => prevPlans.filter((plan) => plan._id !== planId));
+      Alert.alert('Success', 'Training plan deleted successfully!');
+    } catch (error) {
+      console.error('Failed to delete training plan:', error);
+      Alert.alert('Error', 'Failed to delete training plan.');
     }
   };
 
@@ -32,14 +48,16 @@ export default function Tab() {
     <View style={styles.container}>
       <FlatList
         data={trainingPlans}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item._id}
         renderItem={({ item }) => (
-          <TouchableOpacity onPress={() => handlePlanPress(item)}>
-            <View style={styles.trainingPlanContainer}>
+          <View style={styles.trainingPlanContainer}>
+            <TouchableOpacity onPress={() => handlePlanPress(item)} style={styles.planInfo}>
               <Text style={styles.trainingPlanName}>{item.name}</Text>
-              <Text>Rest: {item.rest}</Text>
-            </View>
-          </TouchableOpacity>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => handleDeletePlan(item._id)} style={styles.deleteIcon}>
+              <Ionicons name="trash-bin" size={24} color="white" />
+            </TouchableOpacity>
+          </View>
         )}
       />
       <TouchableOpacity style={styles.fab} onPress={() => navigation.navigate('createPlan')}>
@@ -75,13 +93,22 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   trainingPlanContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     padding: 16,
     marginVertical: 8,
     backgroundColor: '#f9c2ff',
+  },
+  planInfo: {
+    flex: 1,
   },
   trainingPlanName: {
     fontSize: 18,
     fontWeight: 'bold',
     color: '#fff',
+  },
+  deleteIcon: {
+    marginLeft: 16,
   },
 });

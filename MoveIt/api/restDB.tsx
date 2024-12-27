@@ -32,7 +32,7 @@ interface TrainingPlan {
   id: string;
   name: string;
   exercises: Exercise[];
-  rest: string; // ISO date
+  rest: string;
 }
 
 export async function addFavorite(exercise: Exercise) {
@@ -77,7 +77,10 @@ export async function addTrainingPlan(trainingPlan: TrainingPlan) {
       throw new Error('Invalid training plan data');
     }
 
+    console.log('Training plan data to be sent:', { id, name, exercises, rest });
+
     const response = await apiClient.post('/rest/planosdetreino', { id, name, exercises, rest });
+    console.log('API response:', response.data);
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error)) {
@@ -105,6 +108,18 @@ export async function removeFavorite(id: string) {
   } catch (error) {
     if (axios.isAxiosError(error)) {
       console.error('Error removing favorite:', error.response?.data || error.message);
+    }
+    throw error;
+  }
+}
+
+export async function deleteTrainingPlan(id: string) {
+  try {
+    const response = await apiClient.delete(`/rest/planosdetreino/${id}`);
+    return response.data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      console.error('Error deleting training plan:', error.response?.data || error.message);
     }
     throw error;
   }
