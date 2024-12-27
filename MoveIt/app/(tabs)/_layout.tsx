@@ -50,6 +50,13 @@ export default function TabLayout() {
           href: null,
         }}
       />
+      <Tabs.Screen
+        name="exerciseDetails"
+        options={{
+          title: 'Exercise Details',
+          href: null,
+        }}
+      />
     </Tabs>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { View, Text, FlatList, StyleSheet, Button } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { View, Text, FlatList, StyleSheet, Button, TouchableOpacity } from 'react-native';
 import { Image } from 'expo-image';
 import { getExercises } from '@/api/exerciseDB';
 import { addFavorite } from '@/api/restDB';
@@ -15,6 +16,8 @@ export default function Tab() {
     instructions: string;
     gifUrl: string;
   }
+
+  const navigation = useNavigation();
 
   const [exercises, setExercises] = useState<Exercise[]>([]);
   /* Usa-se o useEffect para que o pedido à API seja feito depois do componente ser renderizado
@@ -47,19 +50,25 @@ export default function Tab() {
     }
   };
 
+  const handleExercisePress = (exercise: Exercise) => {
+    navigation.navigate('exerciseDetails', { exercise });
+  };
+
   return (
     <View style={styles.container}>
       <FlatList
         data={exercises}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <View style={styles.item}>
-            <Text style={styles.title}>{item.name}</Text>
-            <Text>{item.bodyPart}</Text>
-            <Text>{item.equipment}</Text>
-            <Image source={{ uri: item.gifUrl }} style={styles.gif} />
-            <Button title="Add to Favorites" onPress={() => handleAddFavorite(item)} />
-          </View>
+          <TouchableOpacity onPress={() => handleExercisePress(item)}>
+            <View style={styles.item}>
+              <Text style={styles.title}>{item.name}</Text>
+              <Text>{item.bodyPart}</Text>
+              <Text>{item.equipment}</Text>
+              <Image source={{ uri: item.gifUrl }} style={styles.gif} />
+              <Button title="Add to Favorites" onPress={() => handleAddFavorite(item)} />
+            </View>
+          </TouchableOpacity>
         )}
       />
     </View>
