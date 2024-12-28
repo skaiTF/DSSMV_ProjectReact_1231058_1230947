@@ -12,11 +12,13 @@ export default function ExerciseDetails() {
             <View style={styles.item}>
                 <Image source={{ uri: exercise.gifUrl }} style={styles.gif} />
                 <Text style={styles.title}>{exercise.name}</Text>
+                <Text style={styles.text}></Text>
                 <Text style={styles.text}>{exercise.equipment}</Text>
                 <Text style={styles.text}>{exercise.target}</Text>
                 <Text style={styles.text}>{exercise.bodyPart}</Text>
                 <Text style={styles.text}>{exercise.secondaryMuscles}</Text>
-                <Text style={styles.text}>{exercise.instructions}</Text>
+                <Text style={styles.text}></Text>
+                <Text style={styles.text}>Instructions: {exercise.instructions}</Text>
             </View>
         </View>
     );

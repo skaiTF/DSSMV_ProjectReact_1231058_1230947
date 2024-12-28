@@ -1,16 +1,22 @@
 // MoveIt/app/(tabs)/planDetails.tsx
 import React from 'react';
-import { View, Text, StyleSheet, FlatList } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import { Image } from 'expo-image';
 
 export default function PlanDetails() {
   const route = useRoute();
   const { plan } = route.params;
+  const navigation = useNavigation();
 
   // Convert rest time from m:ss format to seconds
   const [minutes, seconds] = plan.rest.split(':').map(Number);
   const restTimeInSeconds = minutes * 60 + seconds;
+
+  const handleExercisePress = (exercise: Exercise) => {
+    navigation.navigate('exerciseDetails', { exercise });
+  };
 
   return (
     <View style={styles.container}>
@@ -20,12 +26,14 @@ export default function PlanDetails() {
         data={plan.exercises}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <View style={styles.item}>
-            <Text style={styles.exerciseTitle}>{item.name}</Text>
-            <Text>{item.bodyPart}</Text>
-            <Text>{item.equipment}</Text>
-            <Image source={{ uri: item.gifUrl }} style={styles.gif} />
-          </View>
+          <TouchableOpacity onPress={() => handleExercisePress(item)}>
+            <View style={styles.item}>
+              <Text style={styles.exerciseTitle}>{item.name}</Text>
+              <Text>{item.bodyPart}</Text>
+              <Text>{item.equipment}</Text>
+              <Image source={{ uri: item.gifUrl }} style={styles.gif} />
+            </View>
+          </TouchableOpacity>
         )}
       />
     </View>
