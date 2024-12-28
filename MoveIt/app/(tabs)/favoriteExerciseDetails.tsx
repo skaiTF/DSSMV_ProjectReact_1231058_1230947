@@ -1,20 +1,19 @@
 import React from 'react';
-import { useState } from 'react';
-import { View, Text, StyleSheet, FlatList, Button } from 'react-native';
+import { View, Text, StyleSheet, Button } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { removeFavorite } from '@/api/restDB';
 import { Image } from 'expo-image';
 
 export default function FavoriteExerciseDetails() {
     const route = useRoute();
-    const navigation = useNavigation();
+    const navigation = useNavigation<any>();
     const { exercise } = route.params;
 
-    const handleRemoveFavorite = async (index: number) => {
+    const handleRemoveFavorite = async () => {
         try {
           await removeFavorite(exercise._id);
           alert('Exercise removed from favorites!');
-          NavigationPreloadManager.goBack();
+          navigation.navigate('favorites');
         } catch (error) {
           console.error('Failed to remove favorite:', error);
         }
@@ -30,7 +29,7 @@ export default function FavoriteExerciseDetails() {
                 <Text style={styles.text}>{exercise.bodyPart}</Text>
                 <Text style={styles.text}>{exercise.secondaryMuscles}</Text>
                 <Text style={styles.text}>{exercise.instructions}</Text>
-                <Button title="Remove from Favorites" onPress={handleRemoveFavorite} />
+                <Button title="Remove from Favorites" onPress={() => handleRemoveFavorite()} />
             </View>
         </View>
     );
