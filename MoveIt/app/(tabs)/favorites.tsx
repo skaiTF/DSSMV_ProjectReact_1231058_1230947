@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { getFavorites, removeFavorite } from '@/api/restDB';
-import { View, Text, FlatList, StyleSheet, Button } from 'react-native';
+import { View, Text, FlatList, StyleSheet, Button, TouchableOpacity } from 'react-native';
 import { Image } from 'expo-image';
 
 
@@ -16,6 +16,8 @@ export default function Tab() {
     instructions: string;
     gifUrl: string;
   }
+
+  const navigation = useNavigation();
 
   const [favorites, setFavorites] = useState<Favorite[]>([]);
 
@@ -50,19 +52,25 @@ export default function Tab() {
     }
   };
 
+  const handleFavoriteExercisePress = (exercise: Favorite) => {
+    navigation.navigate('favoriteExerciseDetails', { exercise });
+  };
+
   return (
     <View style={styles.container}>
       <FlatList
         data={favorites}
         keyExtractor={(item) => item._id}
         renderItem={({ item, index }) => (
-          <View style={styles.item} key={item._id}>
-            <Text style={styles.title}>{item.name}</Text>
-            <Text>{item.bodyPart}</Text>
-            <Text>{item.equipment}</Text>
-            <Image source={{ uri: item.gifUrl }} style={styles.gif} />
-            <Button title="Remove from Favorites" onPress={() => handleRemoveFavorite(index)} />
-          </View>
+          <TouchableOpacity onPress={() => handleFavoriteExercisePress(item)}>
+            <View style={styles.item} key={item._id}>
+              <Text style={styles.title}>{item.name}</Text>
+              <Text>{item.bodyPart}</Text>
+              <Text>{item.equipment}</Text>
+              <Image source={{ uri: item.gifUrl }} style={styles.gif} />
+              <Button title="Remove from Favorites" onPress={() => handleRemoveFavorite(index)} />
+            </View>
+          </TouchableOpacity>
         )}
       />
     </View>
