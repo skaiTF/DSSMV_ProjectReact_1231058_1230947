@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { View, Text, FlatList, StyleSheet, Button, TouchableOpacity } from 'react-native';
 import { Image } from 'expo-image';
+import { Ionicons } from '@expo/vector-icons';
 import { getExercises } from '@/api/exerciseDB';
 import { addFavorite } from '@/api/restDB';
 
@@ -17,9 +18,10 @@ export default function Tab() {
     gifUrl: string;
   }
 
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
 
   const [exercises, setExercises] = useState<Exercise[]>([]);
+  const [favorites, setFavorites] = useState<Exercise[]>([]);
   /* Usa-se o useEffect para que o pedido à API seja feito depois do componente ser renderizado
     A utilização do array vazio [] no fim do useEffect significa que a função dentro do useEffect
     só vai correr uma vez (quando a aplicação é aberta pela primeira vez e o componente é renderizado) 
@@ -53,6 +55,18 @@ export default function Tab() {
   const handleExercisePress = (exercise: Exercise) => {
     navigation.navigate('exerciseDetails', { exercise });
   };
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerRight: () => (
+        <View style={styles.searchButton}>
+          <TouchableOpacity onPress={() => navigation.navigate('search')}>
+            <Ionicons name="search" size={24} color="darkgray" />
+          </TouchableOpacity>
+      </View>
+      ),
+    });
+  }, [navigation]);
 
   return (
     <View style={styles.container}>
@@ -100,4 +114,8 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
     marginVertical: 8,
   },
+  searchButton: {
+    marginRight: 14,
+    marginLeft: 8,
+  }
 });

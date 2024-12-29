@@ -58,12 +58,33 @@ export default function TabLayout() {
         }}
       />
       <Tabs.Screen
-      name="favoriteExerciseDetails"
-      options={{
-        title: 'Exercise Details',
-        href: null,
-      }}
-    />
+        name="favoriteExerciseDetails"
+        options={{
+          title: 'Exercise Details',
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="planExerciseDetails"
+        options={{
+          title: 'Exercise Details',
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="search"
+        options={{
+          title: 'Search',
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="searchExerciseDetails"
+        options={{
+          title: 'Exercise Details',
+          href: null,
+        }}
+      />
     </Tabs>
   );
 }

@@ -1,13 +1,27 @@
-import React from 'react';
-import { View, Text, StyleSheet, Button } from 'react-native';
+import React, { useLayoutEffect } from 'react';
+import { View, Text, StyleSheet, Button, TouchableOpacity } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { removeFavorite } from '@/api/restDB';
 import { Image } from 'expo-image';
+import { Ionicons } from '@expo/vector-icons';
 
 export default function FavoriteExerciseDetails() {
     const route = useRoute();
     const navigation = useNavigation<any>();
     const { exercise } = route.params;
+
+    useLayoutEffect(() => {
+        navigation.setOptions({
+            headerLeft: () => (
+                <View style={styles.backButton}>
+                    <TouchableOpacity onPress={() => navigation.navigate('favorites')}>
+                        <Ionicons name="arrow-back" size={24} color="darkgray" />
+                    </TouchableOpacity>
+                </View>
+            ),
+            title: 'Exercise Details',
+        });
+    }, [navigation]);
 
     const handleRemoveFavorite = async () => {
         try {
@@ -60,9 +74,11 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         color: '#fff',
     },
-
-
     text: {
         color: '#fff',
     },
+    backButton: {
+        marginLeft: 14,
+        marginRight: 8,
+    }
 });

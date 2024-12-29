@@ -1,11 +1,27 @@
-import React from 'react';
-import { View, Text, StyleSheet, FlatList, Button } from 'react-native';
-import { useRoute } from '@react-navigation/native';
+import React, { useLayoutEffect } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { useRoute, useNavigation } from '@react-navigation/native';
 import { Image } from 'expo-image';
+import { Ionicons } from '@expo/vector-icons';
 
 export default function ExerciseDetails() {
     const route = useRoute();
+    const navigation = useNavigation<any>();
     const { exercise } = route.params;
+
+    // Seta para voltar à página anterior
+    useLayoutEffect(() => {
+        navigation.setOptions({
+            headerLeft: () => (
+                <View style={styles.backButton}>
+                    <TouchableOpacity onPress={() => navigation.navigate('index')}>
+                        <Ionicons name="arrow-back" size={24} color="darkgray" />
+                    </TouchableOpacity>
+                </View>
+            ),
+            title: 'Exercise Details',
+        });
+    }, [navigation]);
 
     return (
         <View style={styles.container}>
@@ -46,9 +62,11 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         color: '#fff',
     },
-
-
     text: {
         color: '#fff',
     },
+    backButton: {
+        marginLeft: 14,
+        marginRight: 8,
+    }
 });

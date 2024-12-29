@@ -1,21 +1,34 @@
 // MoveIt/app/(tabs)/planDetails.tsx
-import React from 'react';
-import { useNavigation } from '@react-navigation/native';
+import React, { useLayoutEffect } from 'react';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
-import { useRoute } from '@react-navigation/native';
 import { Image } from 'expo-image';
+import { Ionicons } from '@expo/vector-icons';
 
 export default function PlanDetails() {
   const route = useRoute();
+  const navigation = useNavigation<any>();
   const { plan } = route.params;
-  const navigation = useNavigation();
 
   // Convert rest time from m:ss format to seconds
   const [minutes, seconds] = plan.rest.split(':').map(Number);
   const restTimeInSeconds = minutes * 60 + seconds;
 
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerLeft: () => (
+        <View style={styles.backButton}>
+          <TouchableOpacity onPress={() => navigation.navigate('plans')}>
+            <Ionicons name="arrow-back" size={24} color="darkgray" />
+          </TouchableOpacity>
+        </View>
+      ),
+      title: 'Plan Details',
+    });
+}, [navigation]);
+
   const handleExercisePress = (exercise: Exercise) => {
-    navigation.navigate('exerciseDetails', { exercise });
+    navigation.navigate('planExerciseDetails', { exercise, plan });
   };
 
   return (
@@ -72,5 +85,9 @@ const styles = StyleSheet.create({
     height: 200,
     resizeMode: 'contain',
     marginVertical: 8,
+  },
+  backButton: {
+    marginLeft: 14,
+    marginRight: 8,
   },
 });
