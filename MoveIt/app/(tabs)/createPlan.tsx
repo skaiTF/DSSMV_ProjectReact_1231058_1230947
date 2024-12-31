@@ -1,14 +1,30 @@
-import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, FlatList, Button, TextInput } from 'react-native';
+import React, { useState, useEffect, useLayoutEffect } from 'react';
+import { View, Text, StyleSheet, FlatList, Button, TextInput, TouchableOpacity } from 'react-native';
 import Slider from '@react-native-community/slider';
+import { useNavigation } from '@react-navigation/native';
+import { Ionicons } from '@expo/vector-icons';
 import { getExercises } from '@/api/exerciseDB';
 import { addTrainingPlan } from '@/api/restDB';
 
 export default function CreatePlan() {
-  const [exercises, setExercises] = useState([]);
-  const [selectedExercises, setSelectedExercises] = useState([]);
+  const [exercises, setExercises] = useState<{ id: string; name: string }[]>([]);
+  const [selectedExercises, setSelectedExercises] = useState<{ id: string; name: string }[]>([]);
   const [planName, setPlanName] = useState('');
   const [restTime, setRestTime] = useState(0);
+  const navigation = useNavigation<any>();
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+        headerLeft: () => (
+            <View style={styles.backButton}>
+                <TouchableOpacity onPress={() => navigation.navigate('plans')}>
+                    <Ionicons name="arrow-back" size={24} color="darkgray" />
+                </TouchableOpacity>
+            </View>
+        ),
+        title: 'Create Plan',
+    });
+}, [navigation]);
 
   useEffect(() => {
     async function fetchExercises() {
@@ -22,7 +38,7 @@ export default function CreatePlan() {
     fetchExercises();
   }, []);
 
-  const handleSelectExercise = (exercise) => {
+  const handleSelectExercise = (exercise: { id: string; name: string }) => {
     setSelectedExercises([...selectedExercises, exercise]);
   };
 
@@ -75,6 +91,7 @@ export default function CreatePlan() {
           </View>
         )}
       />
+      <Text style={styles.text}></Text>
       <Button title="Create Plan" onPress={handleCreatePlan} />
     </View>
   );
@@ -109,4 +126,11 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#fff',
   },
+  text: {
+    color: '#fff',
+  },
+  backButton: {
+    marginLeft: 14,
+    marginRight: 8,
+  }
 });

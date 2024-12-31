@@ -1,7 +1,7 @@
 // MoveIt/app/(tabs)/planDetails.tsx
 import React, { useLayoutEffect } from 'react';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, Button } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -49,6 +49,8 @@ export default function PlanDetails() {
           </TouchableOpacity>
         )}
       />
+      <Text></Text>
+      <Button title="Start Plan" onPress={() => navigation.navigate('plan', { plan })} />
     </View>
   );
 }
