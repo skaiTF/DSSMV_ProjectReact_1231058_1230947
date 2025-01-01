@@ -1,30 +1,30 @@
 import React, { useState, useEffect, useLayoutEffect } from 'react';
-import { View, Text, StyleSheet, FlatList, Button, TextInput, TouchableOpacity } from 'react-native';
-import Slider from '@react-native-community/slider';
+import { View, Text, StyleSheet, FlatList, Button, TextInput, TouchableOpacity, Image } from 'react-native';
+import { Picker } from '@react-native-picker/picker';
 import { useNavigation } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { getExercises } from '@/api/exerciseDB';
 import { addTrainingPlan } from '@/api/restDB';
 
 export default function CreatePlan() {
-  const [exercises, setExercises] = useState<{ id: string; name: string }[]>([]);
-  const [selectedExercises, setSelectedExercises] = useState<{ id: string; name: string }[]>([]);
+  const [exercises, setExercises] = useState([]);
+  const [selectedExercises, setSelectedExercises] = useState([]);
   const [planName, setPlanName] = useState('');
-  const [restTime, setRestTime] = useState(0);
+  const [restTime, setRestTime] = useState(30);
   const navigation = useNavigation<any>();
 
   useLayoutEffect(() => {
     navigation.setOptions({
-        headerLeft: () => (
-            <View style={styles.backButton}>
-                <TouchableOpacity onPress={() => navigation.navigate('plans')}>
-                    <Ionicons name="arrow-back" size={24} color="darkgray" />
-                </TouchableOpacity>
-            </View>
-        ),
-        title: 'Create Plan',
+      headerLeft: () => (
+        <View style={styles.backButton}>
+          <TouchableOpacity onPress={() => navigation.navigate('plans')}>
+            <Ionicons name="arrow-back" size={24} color="darkgray" />
+          </TouchableOpacity>
+        </View>
+      ),
+      title: 'Create Plan',
     });
-}, [navigation]);
+  }, [navigation]);
 
   useEffect(() => {
     async function fetchExercises() {
@@ -38,8 +38,12 @@ export default function CreatePlan() {
     fetchExercises();
   }, []);
 
-  const handleSelectExercise = (exercise: { id: string; name: string }) => {
-    setSelectedExercises([...selectedExercises, exercise]);
+  const handleSelectExercise = (exercise) => {
+    if (selectedExercises.some((e) => e.id === exercise.id)) {
+      setSelectedExercises(selectedExercises.filter((e) => e.id !== exercise.id));
+    } else {
+      setSelectedExercises([...selectedExercises, exercise]);
+    }
   };
 
   const handleCreatePlan = async () => {
@@ -47,18 +51,22 @@ export default function CreatePlan() {
     const seconds = restTime % 60;
     const formattedRestTime = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
 
-    console.log('Formatted Rest Time:', formattedRestTime); // Debugging line
-
     const newPlan = {
       id: Date.now().toString(),
       name: planName,
       exercises: selectedExercises,
-      rest: formattedRestTime, // Save rest time in m:ss format
+      rest: formattedRestTime,
     };
 
     try {
       await addTrainingPlan(newPlan);
       alert('Training plan created successfully!');
+      // Reset the form
+      setPlanName('');
+      setRestTime(30);
+      setSelectedExercises([]);
+      // Navigate back to the plans page
+      navigation.navigate('plans');
     } catch (error) {
       console.error('Failed to create training plan:', error);
     }
@@ -72,26 +80,37 @@ export default function CreatePlan() {
         value={planName}
         onChangeText={setPlanName}
       />
-      <Text style={styles.label}>Rest Time: {Math.floor(restTime / 60)}:{restTime % 60 < 10 ? '0' : ''}{restTime % 60}</Text>
-      <Slider
-        style={styles.slider}
-        minimumValue={0}
-        maximumValue={600} // 10 minutes max
-        step={1}
-        value={restTime}
-        onValueChange={setRestTime}
-      />
+      <Text style={styles.label}>Rest Time:</Text>
+      <Picker
+        selectedValue={restTime}
+        style={styles.picker}
+        onValueChange={(itemValue) => setRestTime(itemValue)}
+      >
+        {[...Array(11).keys()].map(i => (
+          <Picker.Item key={i} label={`${i * 30} seconds`} value={i * 30} />
+        ))}
+      </Picker>
       <FlatList
         data={exercises}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <View style={styles.item}>
-            <Text style={styles.title}>{item.name}</Text>
-            <Button title="Add to Plan" onPress={() => handleSelectExercise(item)} />
+          <View style={styles.exerciseItem}>
+            <Image source={{ uri: item.gifUrl }} style={styles.exerciseGif} />
+            <View style={styles.exerciseInfo}>
+              <Text style={styles.exerciseName}>{item.name}</Text>
+              <Text style={styles.exerciseEquipment}>{item.equipment}</Text>
+            </View>
+            <TouchableOpacity
+              style={styles.checkbox}
+              onPress={() => handleSelectExercise(item)}
+            >
+              {selectedExercises.some((e) => e.id === item.id) && (
+                <View style={styles.checkboxSelected} />
+              )}
+            </TouchableOpacity>
           </View>
         )}
       />
-      <Text style={styles.text}></Text>
       <Button title="Create Plan" onPress={handleCreatePlan} />
     </View>
   );
@@ -107,30 +126,59 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     padding: 8,
     marginVertical: 8,
+    borderRadius: 4,
   },
   label: {
     color: '#fff',
     marginVertical: 8,
   },
-  slider: {
+  picker: {
+    height: 50,
     width: '100%',
-    height: 40,
+    color: '#fff',
+    backgroundColor: '#333',
+    marginBottom: 16,
   },
-  item: {
-    padding: 16,
-    marginVertical: 8,
+  exerciseItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 8,
+    marginVertical: 4,
     backgroundColor: '#f9c2ff',
+    borderRadius: 4,
   },
-  title: {
-    fontSize: 18,
+  exerciseGif: {
+    width: 50,
+    height: 50,
+    marginRight: 8,
+  },
+  exerciseInfo: {
+    flex: 1,
+  },
+  exerciseName: {
+    fontSize: 16,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#000',
   },
-  text: {
-    color: '#fff',
+  exerciseEquipment: {
+    fontSize: 14,
+    color: '#000',
+  },
+  checkbox: {
+    width: 24,
+    height: 24,
+    borderWidth: 2,
+    borderColor: '#000',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  checkboxSelected: {
+    width: 16,
+    height: 16,
+    backgroundColor: '#000',
   },
   backButton: {
     marginLeft: 14,
     marginRight: 8,
-  }
+  },
 });

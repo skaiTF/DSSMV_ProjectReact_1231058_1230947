@@ -1,34 +1,45 @@
-import React, { useState, useLayoutEffect } from 'react';
-import { View, TextInput, StyleSheet, FlatList, TouchableOpacity, Text, Button } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import React, { useState, useLayoutEffect, useEffect, useCallback } from 'react';
+import { View, StyleSheet, FlatList, TouchableOpacity, Text, Button, Alert } from 'react-native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { getExercises } from '@/api/exerciseDB';
 import { addFavorite } from '@/api/restDB';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
+import { Picker } from '@react-native-picker/picker';
 
 export default function Search() {
     const navigation = useNavigation<any>();
-    const [nameQuery, setNameQuery] = useState('');
+    const [exercises, setExercises] = useState([]);
     const [targetQuery, setTargetQuery] = useState('');
     const [bodyPartQuery, setBodyPartQuery] = useState('');
     const [secondaryMusclesQuery, setSecondaryMusclesQuery] = useState('');
     const [equipmentQuery, setEquipmentQuery] = useState('');
     const [results, setResults] = useState([]);
 
-    const handleSearch = async () => {
-        try {
-            const exerciseData = await getExercises();
-            const filteredData = exerciseData.filter((exercise) =>
-                (exercise.name?.toLowerCase() || '').includes(nameQuery.toLowerCase()) &&
-                (exercise.equipment?.toLowerCase() || '').includes(equipmentQuery.toLowerCase()) &&
+    useEffect(() => {
+        async function fetchExercises() {
+            try {
+                const exerciseData = await getExercises();
+                setExercises(exerciseData);
+            } catch (error) {
+                console.error('Failed to fetch exercises:', error);
+            }
+        }
+        fetchExercises();
+    }, []);
+
+    const handleSearch = () => {
+        const filteredData = exercises.filter((exercise) => {
+            const secondaryMusclesString = Array.isArray(exercise.secondaryMuscles)
+                ? exercise.secondaryMuscles.join(', ').toLowerCase()
+                : (exercise.secondaryMuscles || '').toString().toLowerCase();
+
+            return (exercise.equipment?.toLowerCase() || '').includes(equipmentQuery.toLowerCase()) &&
                 (exercise.target?.toLowerCase() || '').includes(targetQuery.toLowerCase()) &&
                 (exercise.bodyPart?.toLowerCase() || '').includes(bodyPartQuery.toLowerCase()) &&
-                (typeof exercise.secondaryMuscles === 'string' ? exercise.secondaryMuscles.toLowerCase() : '').includes(secondaryMusclesQuery.toLowerCase())
-            );
-            setResults(filteredData);
-        } catch (error) {
-            console.error('Failed to fetch exercises:', error);
-        }
+                secondaryMusclesString.includes(secondaryMusclesQuery.toLowerCase());
+        });
+        setResults(filteredData);
     };
 
     const handleExercisePress = (exercise) => {
@@ -38,64 +49,87 @@ export default function Search() {
     const handleAddFavorite = async (exercise) => {
         try {
             await addFavorite(exercise);
-            alert('Exercise added to favorites!');
+            Alert.alert('Success', 'Exercise added to favorites!');
         } catch (error) {
             console.error('Failed to add favorite:', error);
         }
-    }
+    };
 
-    // Seta para voltar à página anterior
+    // Voltar para a página anterior
     useLayoutEffect(() => {
         navigation.setOptions({
             headerLeft: () => (
-                <View style={styles.backButton}>
-                    <TouchableOpacity onPress={() => navigation.navigate('index')}>
-                        <Ionicons name="arrow-back" size={24} color="darkgray" />
-                    </TouchableOpacity>
-                </View>
+                <TouchableOpacity onPress={() => navigation.navigate('index')}>
+                    <Ionicons name="arrow-back" size={24} color="darkgray" style={styles.backButton} />
+                </TouchableOpacity>
             ),
             title: 'Search',
         });
     }, [navigation]);
 
+    useFocusEffect(
+        useCallback(() => {
+            setTargetQuery('');
+            setBodyPartQuery('');
+            setSecondaryMusclesQuery('');
+            setEquipmentQuery('');
+            setResults([]);
+        }, [])
+    );
+
+    // Criar opções únicas para pickers
+    const uniqueTargets = Array.from(new Set(exercises.map(exercise => exercise.target)));
+    const uniqueBodyParts = Array.from(new Set(exercises.map(exercise => exercise.bodyPart)));
+    const uniqueSecondaryMuscles = Array.from(new Set(exercises.flatMap(exercise => exercise.secondaryMuscles || [])));
+    const uniqueEquipments = Array.from(new Set(exercises.map(exercise => exercise.equipment)));
+
     return (
         <View style={styles.container}>
-            <TextInput
-                style={styles.searchBar}
-                placeholder="Search by name"
-                value={nameQuery}
-                onChangeText={setNameQuery}
-                onSubmitEditing={handleSearch}
-            />
-            <TextInput
-                style={styles.searchBar}
-                placeholder="Search by equipment"
-                value={equipmentQuery}
-                onChangeText={setEquipmentQuery}
-                onSubmitEditing={handleSearch}
-            />
-            <TextInput
-                style={styles.searchBar}
-                placeholder="Search by target"
-                value={targetQuery}
-                onChangeText={setTargetQuery}
-                onSubmitEditing={handleSearch}
-            />
-            <TextInput
-                style={styles.searchBar}
-                placeholder="Search by body part"
-                value={bodyPartQuery}
-                onChangeText={setBodyPartQuery}
-                onSubmitEditing={handleSearch}
-            />
-            <TextInput
-                style={styles.searchBar}
-                placeholder="Search by secondary muscles"
-                value={secondaryMusclesQuery}
-                onChangeText={setSecondaryMusclesQuery}
-                onSubmitEditing={handleSearch}
-            />
-            <Text style={styles.text}></Text>
+            <Picker
+                selectedValue={equipmentQuery}
+                onValueChange={(itemValue) => setEquipmentQuery(itemValue)}
+                style={styles.picker}
+            >
+                <Picker.Item label="Select Equipment" value="" />
+                {uniqueEquipments.map((equipment, index) => (
+                    <Picker.Item key={index} label={equipment} value={equipment} />
+                ))}
+            </Picker>
+
+            <Picker
+                selectedValue={targetQuery}
+                onValueChange={(itemValue) => setTargetQuery(itemValue)}
+                style={styles.picker}
+            >
+                <Picker.Item label="Select Target" value="" />
+                {uniqueTargets.map((target, index) => (
+                    <Picker.Item key={index} label={target} value={target} />
+                ))}
+            </Picker>
+
+            <Picker
+                selectedValue={bodyPartQuery}
+                onValueChange={(itemValue) => setBodyPartQuery(itemValue)}
+                style={styles.picker}
+            >
+                <Picker.Item label="Select Body Part" value="" />
+                {uniqueBodyParts.map((bodyPart, index) => (
+                    <Picker.Item key={index} label={bodyPart} value={bodyPart} />
+                ))}
+            </Picker>
+
+            <Picker
+                selectedValue={secondaryMusclesQuery}
+                onValueChange={(itemValue) => setSecondaryMusclesQuery(itemValue)}
+                style={styles.picker}
+            >
+                <Picker.Item label="Select Secondary Muscles" value="" />
+                {uniqueSecondaryMuscles.map((muscle, index) => (
+                    <Picker.Item key={index} label={muscle} value={muscle} />
+                ))}
+            </Picker>
+            <Text></Text>
+            <Button title="Search" onPress={handleSearch} />
             <FlatList
                 data={results}
                 keyExtractor={(item) => item.id}
@@ -121,20 +155,15 @@ const styles = StyleSheet.create({
         padding: 16,
         backgroundColor: '#25292e',
     },
-    searchBar: {
+    picker: {
         backgroundColor: '#fff',
-        padding: 8,
         marginVertical: 8,
-        borderRadius: 4,
     },
     item: {
         padding: 16,
         marginVertical: 8,
         borderRadius: 4,
         backgroundColor: '#f9c2ff',
-    },
-    text: {
-        height: 8,
     },
     title: {
         fontSize: 18,
