@@ -1,18 +1,20 @@
-// MoveIt/app/(tabs)/startPlan.tsx
-import React, { useState, useEffect } from 'react';
+// MoveIt/app/(tabs)/planStart.tsx
+import React, { useState, useEffect, useLayoutEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, Button, TouchableOpacity } from 'react-native';
-import { useRoute, useNavigation } from '@react-navigation/native';
+import { useRoute, useNavigation, useFocusEffect } from '@react-navigation/native';
 import { Image } from 'expo-image';
+import { Ionicons } from '@expo/vector-icons';
 
-export default function StartPlan() {
+export default function PlanStart() {
   const route = useRoute();
   const navigation = useNavigation<any>();
-  const { plan } = route.params;
+  const { plan, planName } = route.params;
   const [currentExerciseIndex, setCurrentExerciseIndex] = useState(0);
   const [isResting, setIsResting] = useState(false);
   const [restTime, setRestTime] = useState(0);
 
   const currentExercise = plan.exercises[currentExerciseIndex];
+  const nextExercise = plan.exercises[currentExerciseIndex + 1];
 
   useEffect(() => {
     if (isResting && restTime > 0) {
@@ -37,6 +39,27 @@ export default function StartPlan() {
     }
   };
 
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerLeft: () => (
+        <View style={styles.backButton}>
+          <TouchableOpacity onPress={() => navigation.navigate('planDetails', { plan })}>
+            <Ionicons name="arrow-back" size={24} color="darkgray" />
+          </TouchableOpacity>
+        </View>
+      ),
+      title: planName,
+    });
+  }, [navigation, planName]);
+
+  useFocusEffect(
+    useCallback(() => {
+      setCurrentExerciseIndex(0);
+      setIsResting(false);
+      setRestTime(0);
+    }, [])
+  );
+
   return (
     <View style={styles.container}>
       {!isResting ? (
@@ -45,9 +68,13 @@ export default function StartPlan() {
           <Image source={{ uri: currentExercise.gifUrl }} style={styles.gif} />
           <Text style={styles.text}>{currentExercise.equipment}</Text>
           <Button title="Complete Exercise" onPress={handleCompleteExercise} />
+          {nextExercise && (
+              <Text style={styles.nextExercise}>Next: {nextExercise.name}</Text>
+            )}
         </>
       ) : (
         <Text style={styles.restTime}>Rest Time: {restTime} seconds</Text>
+        
       )}
     </View>
   );
@@ -82,5 +109,14 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: 'bold',
     color: '#fff',
+  },
+  nextExercise: {
+    fontSize: 18,
+    color: '#f9c2ff',
+    marginTop: 16,
+  },
+  backButton: {
+    marginLeft: 14,
+    marginRight: 8,
   },
 });

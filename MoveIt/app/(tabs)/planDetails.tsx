@@ -31,6 +31,10 @@ export default function PlanDetails() {
     navigation.navigate('planExerciseDetails', { exercise, plan });
   };
 
+  const handleStartPlan = () => {
+    navigation.navigate('planStart', { plan, planName: plan.name });
+  };
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>{plan.name}</Text>
@@ -50,7 +54,7 @@ export default function PlanDetails() {
         )}
       />
       <Text></Text>
-      <Button title="Start Plan" onPress={() => navigation.navigate('plan', { plan })} />
+      <Button title="Start Plan" onPress={handleStartPlan} />
     </View>
   );
 }

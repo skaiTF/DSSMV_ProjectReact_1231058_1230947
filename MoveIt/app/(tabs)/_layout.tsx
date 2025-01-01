@@ -1,4 +1,3 @@
-// MoveIt/app/(tabs)/_layout.tsx
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Tabs } from 'expo-router';
 
@@ -88,7 +87,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="planStart"
         options={{
-          title: 'Plan',
+          title: 'Start Plan',
           href: null,
         }}
       />
