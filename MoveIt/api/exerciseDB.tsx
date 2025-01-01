@@ -1,7 +1,12 @@
 import axios from 'axios';
 
+//API1
+//const API_URL = 'https://exercisedb.p.rapidapi.com';
+//const API_KEY = '5a8a021541msh84eb931f8b20190p16e884jsn1afd6e4ee112';
+
+//API2
 const API_URL = 'https://exercisedb.p.rapidapi.com';
-const API_KEY = '5a8a021541msh84eb931f8b20190p16e884jsn1afd6e4ee112';
+const API_KEY = '376e0c1611msh43014011748e76dp10e998jsn126d2f2753a1';
 
 const apiClient = axios.create({
   baseURL: API_URL,
