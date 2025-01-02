@@ -111,6 +111,7 @@ export default function CreatePlan() {
           </View>
         )}
       />
+      <Text></Text>
       <Button title="Create Plan" onPress={handleCreatePlan} />
     </View>
   );
@@ -144,7 +145,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 8,
     marginVertical: 4,
-    backgroundColor: '#f9c2ff',
+    backgroundColor: 'white',
     borderRadius: 4,
   },
   exerciseGif: {

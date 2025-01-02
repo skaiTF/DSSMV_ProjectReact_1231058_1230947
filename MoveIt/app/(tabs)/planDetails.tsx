@@ -79,12 +79,13 @@ const styles = StyleSheet.create({
   item: {
     padding: 16,
     marginVertical: 8,
-    backgroundColor: '#f9c2ff',
+    borderRadius: 5,
+    backgroundColor: 'white',
   },
   exerciseTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#fff',
+    color: 'black',
   },
   gif: {
     width: '100%',

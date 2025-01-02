@@ -3,7 +3,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { getFavorites, removeFavorite } from '@/api/restDB';
 import { View, Text, FlatList, StyleSheet, Button, TouchableOpacity } from 'react-native';
 import { Image } from 'expo-image';
-
+import { Ionicons } from '@expo/vector-icons';
 
 export default function Tab() {
   interface Favorite {
@@ -64,11 +64,18 @@ export default function Tab() {
         renderItem={({ item, index }) => (
           <TouchableOpacity onPress={() => handleFavoriteExercisePress(item)}>
             <View style={styles.item} key={item._id}>
-              <Text style={styles.title}>{item.name}</Text>
-              <Text>{item.bodyPart}</Text>
-              <Text>{item.equipment}</Text>
-              <Image source={{ uri: item.gifUrl }} style={styles.gif} />
-              <Button title="Remove from Favorites" onPress={() => handleRemoveFavorite(index)} />
+            <Image source={{ uri: item.gifUrl }} style={styles.gif} />
+              <View style={styles.exerciseInfo}>
+                <Text style={styles.title}>{item.name}</Text>
+                <Text style={styles.text}>{item.bodyPart}</Text>
+                <Text style={styles.text}>{item.equipment}</Text>
+              </View>
+              <TouchableOpacity
+                style={styles.favoriteButton}
+                onPress={() => handleRemoveFavorite(index)}
+              >
+                <Ionicons name="star" size={30} color="#f4a5ae" />
+              </TouchableOpacity>
             </View>
           </TouchableOpacity>
         )}
@@ -84,22 +91,32 @@ const styles = StyleSheet.create({
     backgroundColor: '#25292e',
   },
   item: {
-    padding: 16,
-    marginVertical: 8,
-    backgroundColor: '#f9c2ff',
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 15,
+    marginVertical: 5,
+    backgroundColor: 'white',
+    borderRadius: 5,
+  },
+  gif: {
+    width: 50,
+    height: 50,
+    marginRight: 8,
+  },
+  exerciseInfo: {
+    flex: 1,
   },
   title: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#000',
   },
   text: {
-    color: '#fff',
+    fontSize: 14,
+    color: '#000',
   },
-  gif: {
-    width: '100%',
-    height: 200,
-    resizeMode: 'contain',
-    marginVertical: 8,
+  favoriteButton: {
+    padding: 10,
+    marginLeft: 8,
   },
 });

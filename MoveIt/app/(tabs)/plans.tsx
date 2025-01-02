@@ -55,7 +55,7 @@ export default function Tab() {
               <Text style={styles.trainingPlanName}>{item.name}</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => handleDeletePlan(item._id)} style={styles.deleteIcon}>
-              <Ionicons name="trash-bin" size={24} color="white" />
+              <Ionicons name="trash-bin" size={24} color="#f4a5ae" />
             </TouchableOpacity>
           </View>
         )}
@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 20,
     right: 20,
-    backgroundColor: '#f9c2ff',
+    backgroundColor: '#f4a5ae',
     width: 60,
     height: 60,
     borderRadius: 30,
@@ -97,8 +97,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     padding: 16,
+    borderRadius: 5,
     marginVertical: 8,
-    backgroundColor: '#f9c2ff',
+    backgroundColor: 'white',
   },
   planInfo: {
     flex: 1,
@@ -106,7 +107,7 @@ const styles = StyleSheet.create({
   trainingPlanName: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#25292e',
   },
   deleteIcon: {
     marginLeft: 16,

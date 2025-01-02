@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useState, useCallback } from 'react';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { View, Text, FlatList, StyleSheet, Button, TouchableOpacity } from 'react-native';
+import { View, Text, FlatList, StyleSheet, TouchableOpacity } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { getExercises } from '@/api/exerciseDB';
@@ -108,14 +108,26 @@ export default function Tab() {
           return (
             <TouchableOpacity onPress={() => handleExercisePress(item)}>
               <View style={styles.item}>
-                <Text style={styles.title}>{item.name}</Text>
-                <Text>{item.bodyPart}</Text>
-                <Text>{item.equipment}</Text>
-                <Image source={{ uri: item.gifUrl }} style={styles.gif} contentFit="contain" />
+              <Image source={{ uri: item.gifUrl }} style={styles.gif} />
+                <View style={styles.exerciseInfo}>
+                  <Text style={styles.title}>{item.name}</Text>
+                  <Text style={styles.text}>{item.bodyPart}</Text>
+                  <Text style={styles.text}>{item.equipment}</Text>
+                </View>
                 {favorite ? (
-                  <Button title="Remove from Favorites" onPress={() => handleRemoveFavorite(favorite)} />
+                  <TouchableOpacity
+                    style={styles.favoriteButton}
+                    onPress={() => handleRemoveFavorite(favorite)}
+                  >
+                    <Ionicons name="star" size={30} color="#f4a5ae" />
+                  </TouchableOpacity>
                 ) : (
-                  <Button title="Add to Favorites" onPress={() => handleAddFavorite(item)} />
+                  <TouchableOpacity
+                    style={styles.favoriteButton}
+                    onPress={() => handleAddFavorite(item)}
+                  >
+                    <Ionicons name="star-outline" size={30} color="black" />
+                  </TouchableOpacity>
                 )}
               </View>
             </TouchableOpacity>
@@ -133,25 +145,36 @@ const styles = StyleSheet.create({
     backgroundColor: '#25292e',
   },
   item: {
-    padding: 16,
-    marginVertical: 8,
-    backgroundColor: '#f9c2ff',
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 15,
+    marginVertical: 5,
+    backgroundColor: 'white',
+    borderRadius: 5,
+  },
+  gif: {
+    width: 50,
+    height: 50,
+    marginRight: 8,
+  },
+  exerciseInfo: {
+    flex: 1,
   },
   title: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#fff',
+    color: '#000',
   },
   text: {
-    color: '#fff',
-  },
-  gif: {
-    width: '100%',
-    height: 200,
-    marginVertical: 8,
+    fontSize: 14,
+    color: '#000',
   },
   searchButton: {
     marginRight: 14,
+    marginLeft: 8,
+  },
+  favoriteButton: {
+    padding: 10,
     marginLeft: 8,
   },
 });

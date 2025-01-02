@@ -95,7 +95,6 @@ export default function Search() {
                     <Picker.Item key={index} label={equipment} value={equipment} />
                 ))}
             </Picker>
-
             <Picker
                 selectedValue={targetQuery}
                 onValueChange={(itemValue) => setTargetQuery(itemValue)}
@@ -106,7 +105,6 @@ export default function Search() {
                     <Picker.Item key={index} label={target} value={target} />
                 ))}
             </Picker>
-
             <Picker
                 selectedValue={bodyPartQuery}
                 onValueChange={(itemValue) => setBodyPartQuery(itemValue)}
@@ -117,7 +115,6 @@ export default function Search() {
                     <Picker.Item key={index} label={bodyPart} value={bodyPart} />
                 ))}
             </Picker>
-
             <Picker
                 selectedValue={secondaryMusclesQuery}
                 onValueChange={(itemValue) => setSecondaryMusclesQuery(itemValue)}
@@ -130,6 +127,7 @@ export default function Search() {
             </Picker>
             <Text></Text>
             <Button title="Search" onPress={handleSearch} />
+            <Text></Text>
             <FlatList
                 data={results}
                 keyExtractor={(item) => item.id}

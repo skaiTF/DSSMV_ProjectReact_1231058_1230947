@@ -26,8 +26,8 @@ export default function ExerciseDetails() {
     return (
         <View style={styles.container}>
             <View style={styles.item}>
-                <Image source={{ uri: exercise.gifUrl }} style={styles.gif} />
                 <Text style={styles.title}>{exercise.name}</Text>
+                <Image source={{ uri: exercise.gifUrl }} style={styles.gif} />
                 <Text style={styles.text}></Text>
                 <Text style={styles.text}>{exercise.equipment}</Text>
                 <Text style={styles.text}>{exercise.target}</Text>
@@ -48,22 +48,23 @@ const styles = StyleSheet.create({
     },
     item: {
         padding: 16,
+        borderRadius: 5,
         marginVertical: 8,
-        backgroundColor: '#f9c2ff',
+        backgroundColor: 'white',
     },
     gif: {
         width: '100%',
-        height: 200,
+        height: 328,
         resizeMode: 'contain',
         marginVertical: 8,
     },
     title: {
         fontSize: 18,
         fontWeight: 'bold',
-        color: '#fff',
+        color: 'black',
     },
     text: {
-        color: '#fff',
+        color: 'black',
     },
     backButton: {
         marginLeft: 14,
