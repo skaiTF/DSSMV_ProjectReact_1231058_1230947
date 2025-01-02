@@ -18,6 +18,7 @@ const apiClient = axios.create({
 
 // definir estrutura do objeto exercicio usando uma interface do typescript. impõe estrutura especifica para o objeto
 interface Exercise {
+  id: string;
   name: string;
   target: string;
   bodyPart: string;
@@ -39,14 +40,12 @@ export async function addFavorite(exercise: Exercise) {
   try {
     console.log('Adding favorite:', exercise);
 
-    // verificação da estrutura dos dados
-    const { name, target, bodyPart, secondaryMuscles, equipment, instructions, gifUrl } = exercise;
-    if (!name || !target || !bodyPart || !secondaryMuscles || !equipment || !instructions || !gifUrl) {
+    const { id, name, target, bodyPart, secondaryMuscles, equipment, instructions, gifUrl } = exercise;
+    if (!id || !name || !target || !bodyPart || !secondaryMuscles || !equipment || !instructions || !gifUrl) {
       throw new Error('Invalid exercise data');
     }
 
-    // post do favorito para a api 
-    const response = await apiClient.post('/rest/favoritos', { name, target, bodyPart, secondaryMuscles, equipment, instructions, gifUrl });
+    const response = await apiClient.post('/rest/favoritos', { id, name, target, bodyPart, secondaryMuscles, equipment, instructions, gifUrl });
     return response.data;
   } catch (error) {
     if (axios.isAxiosError(error)) {
