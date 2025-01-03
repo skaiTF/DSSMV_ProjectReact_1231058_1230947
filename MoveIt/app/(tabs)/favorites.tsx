@@ -4,6 +4,7 @@ import { getFavorites, removeFavorite } from '@/api/restDB';
 import { View, Text, FlatList, StyleSheet, Button, TouchableOpacity } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 
 export default function Tab() {
   interface Favorite {
@@ -74,7 +75,7 @@ export default function Tab() {
                 style={styles.favoriteButton}
                 onPress={() => handleRemoveFavorite(index)}
               >
-                <Ionicons name="star" size={30} color="#f4a5ae" />
+                <FontAwesome name="star" size={30} color="#f4a5ae" />
               </TouchableOpacity>
             </View>
           </TouchableOpacity>

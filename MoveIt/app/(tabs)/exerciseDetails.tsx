@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
         padding: 16,
         borderRadius: 5,
         marginVertical: 8,
-        backgroundColor: 'white',
+        backgroundColor: '#fff',
     },
     gif: {
         width: '100%',
@@ -59,12 +59,12 @@ const styles = StyleSheet.create({
         marginVertical: 8,
     },
     title: {
-        fontSize: 18,
+        fontSize: 25,
         fontWeight: 'bold',
-        color: 'black',
+        color: '#25292e',
     },
     text: {
-        color: 'black',
+        color: '#25292e',
     },
     backButton: {
         marginLeft: 14,

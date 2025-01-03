@@ -1,4 +1,3 @@
-// MoveIt/app/(tabs)/planStart.tsx
 import React, { useState, useEffect, useLayoutEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, Button, TouchableOpacity } from 'react-native';
 import { useRoute, useNavigation, useFocusEffect } from '@react-navigation/native';
@@ -67,14 +66,28 @@ export default function PlanStart() {
           <Text style={styles.title}>{currentExercise.name}</Text>
           <Image source={{ uri: currentExercise.gifUrl }} style={styles.gif} />
           <Text style={styles.text}>{currentExercise.equipment}</Text>
-          <Button title="Complete Exercise" onPress={handleCompleteExercise} />
           {nextExercise && (
-              <Text style={styles.nextExercise}>Next: {nextExercise.name}</Text>
-            )}
+            <>
+              <View style={styles.nextExerciseItem}>
+                <Image source={{ uri: nextExercise.gifUrl }} style={styles.nextExerciseGif} />
+                <View style={styles.nextExerciseInfo}>
+                  <Text style={styles.nextExerciseName}>{nextExercise.name}</Text>
+                  <Text style={styles.nextExerciseText}>{nextExercise.bodyPart}</Text>
+                  <Text style={styles.nextExerciseText}>{nextExercise.equipment}</Text>
+                </View>
+                <TouchableOpacity
+                  style={styles.nextButton}
+                  onPress={handleCompleteExercise}
+                >
+                  <Text style={styles.nextButtonText}>Next</Text>
+                  <Ionicons name="play-skip-forward" size={24} color="#f4a5ae" />
+                </TouchableOpacity>
+              </View>
+            </>
+          )}
         </>
       ) : (
         <Text style={styles.restTime}>Rest Time: {restTime} seconds</Text>
-        
       )}
     </View>
   );
@@ -110,10 +123,48 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#fff',
   },
-  nextExercise: {
+  nextExerciseTitle: {
     fontSize: 18,
-    color: '#f9c2ff',
+    fontWeight: 'bold',
+    color: '#f4a5ae',
     marginTop: 16,
+  },
+  nextExerciseItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 15,
+    marginVertical: 40,
+    backgroundColor: 'white',
+    borderRadius: 5,
+  },
+  nextExerciseGif: {
+    width: 50,
+    height: 50,
+    marginRight: 8,
+  },
+  nextExerciseInfo: {
+    flex: 1,
+  },
+  nextExerciseName: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+  nextExerciseText: {
+    fontSize: 14,
+    color: '#000',
+  },
+  nextButton: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 10,
+    flexDirection: 'row',
+  },
+  nextButtonText: {
+    fontSize: 18,
+    color: '#f4a5ae',
+    marginRight: 8,
+    fontWeight: 'bold',
   },
   backButton: {
     marginLeft: 14,

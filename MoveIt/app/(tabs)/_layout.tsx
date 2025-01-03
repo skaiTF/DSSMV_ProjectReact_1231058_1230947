@@ -91,6 +91,13 @@ export default function TabLayout() {
           href: null,
         }}
       />
+      <Tabs.Screen
+        name="planEdit"
+        options={{
+          title: 'Edit Plan',
+          href: null,
+        }}
+      />
     </Tabs>
   );
 }

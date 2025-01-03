@@ -3,6 +3,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { View, Text, FlatList, StyleSheet, TouchableOpacity } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { getExercises } from '@/api/exerciseDB';
 import { getFavorites, addFavorite, removeFavorite } from '@/api/restDB';
 
@@ -108,7 +109,7 @@ export default function Tab() {
           return (
             <TouchableOpacity onPress={() => handleExercisePress(item)}>
               <View style={styles.item}>
-              <Image source={{ uri: item.gifUrl }} style={styles.gif} />
+                <Image source={{ uri: item.gifUrl }} style={styles.gif} />
                 <View style={styles.exerciseInfo}>
                   <Text style={styles.title}>{item.name}</Text>
                   <Text style={styles.text}>{item.bodyPart}</Text>
@@ -119,14 +120,14 @@ export default function Tab() {
                     style={styles.favoriteButton}
                     onPress={() => handleRemoveFavorite(favorite)}
                   >
-                    <Ionicons name="star" size={30} color="#f4a5ae" />
+                    <FontAwesome name="star" size={30} color="#f4a5ae" />
                   </TouchableOpacity>
                 ) : (
                   <TouchableOpacity
                     style={styles.favoriteButton}
                     onPress={() => handleAddFavorite(item)}
                   >
-                    <Ionicons name="star-outline" size={30} color="black" />
+                    <FontAwesome name="star-o" size={30} color="black" />
                   </TouchableOpacity>
                 )}
               </View>

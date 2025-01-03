@@ -2,7 +2,7 @@ import React, { useState, useEffect, useLayoutEffect } from 'react';
 import { View, Text, StyleSheet, FlatList, Button, TextInput, TouchableOpacity, Image } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
 import { useNavigation } from '@react-navigation/native';
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, Octicons } from '@expo/vector-icons';
 import { getExercises } from '@/api/exerciseDB';
 import { addTrainingPlan } from '@/api/restDB';
 
@@ -12,19 +12,6 @@ export default function CreatePlan() {
   const [planName, setPlanName] = useState('');
   const [restTime, setRestTime] = useState(30);
   const navigation = useNavigation<any>();
-
-  useLayoutEffect(() => {
-    navigation.setOptions({
-      headerLeft: () => (
-        <View style={styles.backButton}>
-          <TouchableOpacity onPress={() => navigation.navigate('plans')}>
-            <Ionicons name="arrow-back" size={24} color="darkgray" />
-          </TouchableOpacity>
-        </View>
-      ),
-      title: 'Create Plan',
-    });
-  }, [navigation]);
 
   useEffect(() => {
     async function fetchExercises() {
@@ -72,6 +59,27 @@ export default function CreatePlan() {
     }
   };
 
+  
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerLeft: () => (
+        <View style={styles.backButton}>
+          <TouchableOpacity onPress={() => navigation.navigate('plans')}>
+            <Ionicons name="arrow-back" size={24} color="darkgray" />
+          </TouchableOpacity>
+        </View>
+      ),
+      headerRight: () => (
+        <View style={styles.createButton}>
+          <TouchableOpacity onPress={handleCreatePlan}>
+            <Octicons name="check" size={26} color="#f4a5ae" />
+          </TouchableOpacity>
+        </View>
+      ),
+      title: 'Create Plan',
+    });
+  }, [navigation]);
+
   return (
     <View style={styles.container}>
       <TextInput
@@ -111,8 +119,6 @@ export default function CreatePlan() {
           </View>
         )}
       />
-      <Text></Text>
-      <Button title="Create Plan" onPress={handleCreatePlan} />
     </View>
   );
 }
@@ -132,13 +138,15 @@ const styles = StyleSheet.create({
   label: {
     color: '#fff',
     marginVertical: 8,
+    borderRadius: 5,
   },
   picker: {
     height: 50,
     width: '100%',
-    color: '#fff',
-    backgroundColor: '#333',
+    color: '#25292e',
+    backgroundColor: '#fff',
     marginBottom: 16,
+    borderRadius: 5,
   },
   exerciseItem: {
     flexDirection: 'row',
@@ -169,6 +177,7 @@ const styles = StyleSheet.create({
     width: 24,
     height: 24,
     borderWidth: 2,
+    marginRight: 12,
     borderColor: '#000',
     justifyContent: 'center',
     alignItems: 'center',
@@ -176,10 +185,14 @@ const styles = StyleSheet.create({
   checkboxSelected: {
     width: 16,
     height: 16,
-    backgroundColor: '#000',
+    backgroundColor: '#f4a5ae',
   },
   backButton: {
     marginLeft: 14,
     marginRight: 8,
   },
+  createButton: {
+    marginRight: 18,
+    marginLeft: 8,
+  }
 });

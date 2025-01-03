@@ -35,9 +35,9 @@ export default function FavoriteExerciseDetails() {
 
     return (
         <View style={styles.container}>
-        <View style={styles.item}>
-                <Image source={{ uri: exercise.gifUrl }} style={styles.gif} />
+            <View style={styles.item}>
                 <Text style={styles.title}>{exercise.name}</Text>
+                <Image source={{ uri: exercise.gifUrl }} style={styles.gif} />
                 <Text style={styles.text}></Text>
                 <Text style={styles.text}>{exercise.equipment}</Text>
                 <Text style={styles.text}>{exercise.target}</Text>
@@ -60,22 +60,23 @@ const styles = StyleSheet.create({
     },
     item: {
         padding: 16,
+        borderRadius: 5,
         marginVertical: 8,
-        backgroundColor: '#f9c2ff',
+        backgroundColor: '#fff',
     },
     gif: {
         width: '100%',
-        height: 200,
+        height: 328,
         resizeMode: 'contain',
         marginVertical: 8,
     },
     title: {
-        fontSize: 18,
+        fontSize: 25,
         fontWeight: 'bold',
-        color: '#fff',
+        color: '#25292e',
     },
     text: {
-        color: '#fff',
+        color: '#25292e',
     },
     backButton: {
         marginLeft: 14,
