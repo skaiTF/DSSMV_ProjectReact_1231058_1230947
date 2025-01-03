@@ -1,5 +1,5 @@
 import React, { useLayoutEffect } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
@@ -24,7 +24,7 @@ export default function ExerciseDetails() {
     }, [navigation]);
 
     return (
-        <View style={styles.container}>
+        <ScrollView contentContainerStyle={styles.container}>
             <View style={styles.item}>
                 <Text style={styles.title}>{exercise.name}</Text>
                 <Image source={{ uri: exercise.gifUrl }} style={styles.gif} />
@@ -36,13 +36,13 @@ export default function ExerciseDetails() {
                 <Text style={styles.text}></Text>
                 <Text style={styles.text}>Instructions: {exercise.instructions}</Text>
             </View>
-        </View>
+        </ScrollView>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
+        flexGrow: 1,
         padding: 16,
         backgroundColor: '#25292e',
     },
