@@ -43,6 +43,10 @@ export default function PlanStart() {
     }
   };
 
+  const handleFinishPlan = () => {
+    navigation.navigate('plans');
+  };
+
   useLayoutEffect(() => {
     navigation.setOptions({
       headerLeft: () => (
@@ -72,7 +76,7 @@ export default function PlanStart() {
           <Text style={styles.title}>{currentExercise.name}</Text>
           <Image source={{ uri: currentExercise.gifUrl }} style={styles.gif} />
           <Text style={styles.text}>{currentExercise.equipment}</Text>
-          {nextExercise && (
+          {nextExercise ? (
             <>
               <View style={styles.nextExerciseItem}>
                 <Image source={{ uri: nextExercise.gifUrl }} style={styles.nextExerciseGif} />
@@ -90,6 +94,14 @@ export default function PlanStart() {
                 </TouchableOpacity>
               </View>
             </>
+          ) : (
+            <TouchableOpacity
+              style={styles.nextButton}
+              onPress={handleFinishPlan}
+            >
+              <Text style={styles.nextButtonText}>Finish Plan</Text>
+              <Ionicons name="checkmark" size={24} color="#f4a5ae" />
+            </TouchableOpacity>
           )}
         </>
       ) : (

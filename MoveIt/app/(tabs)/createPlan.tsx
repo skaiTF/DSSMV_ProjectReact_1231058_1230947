@@ -34,17 +34,27 @@ export default function CreatePlan() {
   };
 
   const handleCreatePlan = async () => {
+    if (!planName.trim()) {
+      alert('Please enter a plan name.');
+      return;
+    }
+  
+    if (selectedExercises.length === 0) {
+      alert('Please select at least one exercise.');
+      return;
+    }
+  
     const minutes = Math.floor(restTime / 60);
     const seconds = restTime % 60;
     const formattedRestTime = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
-
+  
     const newPlan = {
       id: Date.now().toString(),
       name: planName,
       exercises: selectedExercises,
       rest: formattedRestTime,
     };
-
+  
     try {
       await addTrainingPlan(newPlan);
       alert('Training plan created successfully!');
@@ -78,7 +88,7 @@ export default function CreatePlan() {
       ),
       title: 'Create Plan',
     });
-  }, [navigation]);
+  }, [navigation, planName, handleCreatePlan]);
 
   return (
     <View style={styles.container}>
