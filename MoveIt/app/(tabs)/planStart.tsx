@@ -16,6 +16,11 @@ export default function PlanStart() {
   const nextExercise = plan.exercises[currentExerciseIndex + 1];
 
   useEffect(() => {
+    const [minutes, seconds] = plan.rest.split(':').map(Number);
+    setRestTime(minutes * 60 + seconds);
+  }, [plan.rest]);
+
+  useEffect(() => {
     if (isResting && restTime > 0) {
       const timer = setInterval(() => {
         setRestTime((prevTime) => prevTime - 1);
@@ -55,8 +60,9 @@ export default function PlanStart() {
     useCallback(() => {
       setCurrentExerciseIndex(0);
       setIsResting(false);
-      setRestTime(0);
-    }, [])
+      const [minutes, seconds] = plan.rest.split(':').map(Number);
+      setRestTime(minutes * 60 + seconds);
+    }, [plan.rest])
   );
 
   return (
