@@ -1,27 +1,15 @@
-import React, { useLayoutEffect } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import { View, Text, StyleSheet, Button, TouchableOpacity } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { removeFavorite } from '@/api/restDB';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 
 export default function FavoriteExerciseDetails() {
     const route = useRoute();
     const navigation = useNavigation<any>();
     const { exercise } = route.params;
-
-    useLayoutEffect(() => {
-        navigation.setOptions({
-            headerLeft: () => (
-                <View style={styles.backButton}>
-                    <TouchableOpacity onPress={() => navigation.navigate('favorites')}>
-                        <Ionicons name="arrow-back" size={24} color="darkgray" />
-                    </TouchableOpacity>
-                </View>
-            ),
-            title: 'Exercise Details',
-        });
-    }, [navigation]);
 
     const handleRemoveFavorite = async () => {
         try {
@@ -32,6 +20,26 @@ export default function FavoriteExerciseDetails() {
           console.error('Failed to remove favorite:', error);
         }
     };
+
+    useLayoutEffect(() => {
+        navigation.setOptions({
+            headerLeft: () => (
+                <View style={styles.backButton}>
+                    <TouchableOpacity onPress={() => navigation.navigate('favorites')}>
+                        <Ionicons name="arrow-back" size={24} color="darkgray" />
+                    </TouchableOpacity>
+                </View>
+            ),
+            headerRight: () => (
+                <View style={styles.favoriteButton}>
+                    <TouchableOpacity onPress={handleRemoveFavorite}>
+                        <FontAwesome name="star" size={24} color="#f4a5ae" />
+                    </TouchableOpacity>
+                </View>
+            ),
+            title: 'Exercise Details',
+        });
+    }, [navigation]);
 
     return (
         <View style={styles.container}>
@@ -46,7 +54,6 @@ export default function FavoriteExerciseDetails() {
                 <Text style={styles.text}></Text>
                 <Text style={styles.text}>Instructions: {exercise.instructions}</Text>
                 <Text style={styles.text}></Text>
-                <Button title="Remove from Favorites" onPress={() => handleRemoveFavorite()} />
             </View>
         </View>
     );
@@ -81,5 +88,9 @@ const styles = StyleSheet.create({
     backButton: {
         marginLeft: 14,
         marginRight: 8,
-    }
+    },
+    favoriteButton: {
+        marginRight: 18,
+        marginLeft: 8,
+    },
 });

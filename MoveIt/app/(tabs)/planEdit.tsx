@@ -4,7 +4,7 @@ import { Picker } from '@react-native-picker/picker';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { Ionicons, Octicons } from '@expo/vector-icons';
 import { getExercises } from '@/api/exerciseDB';
-import { addTrainingPlan } from '@/api/restDB';
+import { editTrainingPlan } from '@/api/restDB';
 
 export default function EditPlan() {
   const route = useRoute();
@@ -50,16 +50,8 @@ export default function EditPlan() {
       exercises: selectedExercises,
       rest: formattedRestTime,
     };
-
-    try {
-      await addTrainingPlan(updatedPlan);
-      alert('Training plan updated successfully!');
-      navigation.navigate('plans');
-    } catch (error) {
-      console.error('Failed to update training plan:', error);
-    }
   };
-
+  
   useLayoutEffect(() => {
     navigation.setOptions({
       headerLeft: () => (

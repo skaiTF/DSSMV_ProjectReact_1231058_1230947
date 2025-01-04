@@ -127,7 +127,7 @@ export default function Tab() {
                     style={styles.favoriteButton}
                     onPress={() => handleAddFavorite(item)}
                   >
-                    <FontAwesome name="star-o" size={30} color="black" />
+                    <FontAwesome name="star-o" size={30} color="#25292e" />
                   </TouchableOpacity>
                 )}
               </View>

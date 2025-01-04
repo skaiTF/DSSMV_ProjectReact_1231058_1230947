@@ -55,6 +55,29 @@ export async function addFavorite(exercise: Exercise) {
   }
 }
 
+export async function getFavorites() {
+  try {
+    const response = await apiClient.get('/rest/favoritos');
+    return response.data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      console.error('Error fetching favorite exercisess:', error.response?.data || error.message);
+    }
+    throw error;
+  }
+}
+export async function removeFavorite(id: string) {
+  try {
+    const response = await apiClient.delete(`/rest/favoritos/${id}`);
+    return response.data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      console.error('Error removing favorite:', error.response?.data || error.message);
+    }
+    throw error;
+  }
+}
+
 export async function getTrainingPlans() {
   try {
     const response = await apiClient.get('/rest/planosdetreino');
@@ -89,29 +112,6 @@ export async function addTrainingPlan(trainingPlan: TrainingPlan) {
   }
 }
 
-export async function getFavorites() {
-  try {
-    const response = await apiClient.get('/rest/favoritos');
-    return response.data;
-  } catch (error) {
-    if (axios.isAxiosError(error)) {
-      console.error('Error fetching favorite exercisess:', error.response?.data || error.message);
-    }
-    throw error;
-  }
-}
-export async function removeFavorite(id: string) {
-  try {
-    const response = await apiClient.delete(`/rest/favoritos/${id}`);
-    return response.data;
-  } catch (error) {
-    if (axios.isAxiosError(error)) {
-      console.error('Error removing favorite:', error.response?.data || error.message);
-    }
-    throw error;
-  }
-}
-
 export async function deleteTrainingPlan(id: string) {
   try {
     const response = await apiClient.delete(`/rest/planosdetreino/${id}`);
@@ -119,6 +119,28 @@ export async function deleteTrainingPlan(id: string) {
   } catch (error) {
     if (axios.isAxiosError(error)) {
       console.error('Error deleting training plan:', error.response?.data || error.message);
+    }
+    throw error;
+  }
+}
+
+export async function editTrainingPlan(id: string, trainingPlan: TrainingPlan) {
+  try {
+  console.log('Editing training plan:', trainingPlan);
+
+  const { name, exercises, rest } = trainingPlan;
+  if (!name || !exercises || !rest) {
+    throw new Error('Invalid training plan data');
+  }
+
+  console.log('Training plan data to be sent:', { name, exercises, rest });
+
+  const response = await apiClient.put(`/rest/planosdetreino/${id}`, { name, exercises, rest });
+  console.log('API response:', response.data);
+  return response.data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      console.error('Error editing training plan:', error.response?.data || error.message);
     }
     throw error;
   }
