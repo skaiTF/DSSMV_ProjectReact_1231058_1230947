@@ -28,13 +28,14 @@ export default function ExerciseDetails() {
             <View style={styles.item}>
                 <Text style={styles.title}>{exercise.name}</Text>
                 <Image source={{ uri: exercise.gifUrl }} style={styles.gif} />
-                <Text style={styles.text}></Text>
-                <Text style={styles.text}>{exercise.equipment}</Text>
+                <Text></Text>
+                <Text style={styles.text}>Equipment: {exercise.equipment}</Text>
+                <Text></Text>
                 <Text style={styles.text}>{exercise.target}</Text>
                 <Text style={styles.text}>{exercise.bodyPart}</Text>
                 <Text style={styles.text}>{exercise.secondaryMuscles}</Text>
-                <Text style={styles.text}></Text>
-                <Text style={styles.text}>Instructions: {exercise.instructions}</Text>
+                <Text></Text>
+                <Text style={styles.instructions}>Instructions: {exercise.instructions}</Text>
             </View>
         </ScrollView>
     );
@@ -66,8 +67,13 @@ const styles = StyleSheet.create({
     text: {
         color: '#25292e',
     },
+    instructions: {
+        color: '#25292e',
+        fontSize: 16,
+        textAlign: 'justify',
+    },
     backButton: {
         marginLeft: 14,
         marginRight: 8,
-    }
+    },
 });

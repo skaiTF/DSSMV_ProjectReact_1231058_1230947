@@ -3,6 +3,7 @@ import React, { useState, useCallback } from 'react';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { View, Text, StyleSheet, TouchableOpacity, FlatList, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { getTrainingPlans, deleteTrainingPlan } from '@/api/restDB';
 
 export default function Tab() {
@@ -55,13 +56,13 @@ export default function Tab() {
               <Text style={styles.trainingPlanName}>{item.name}</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={() => handleDeletePlan(item._id)} style={styles.deleteIcon}>
-              <Ionicons name="trash-bin" size={24} color="#f4a5ae" />
+              <FontAwesome name="trash-o" size={30} color="#25292e" />
             </TouchableOpacity>
           </View>
         )}
       />
       <TouchableOpacity style={styles.fab} onPress={() => navigation.navigate('createPlan')}>
-        <Ionicons name="add" size={30} color="white" />
+        <Ionicons name="add" size={30} color="#fff" />
       </TouchableOpacity>
     </View>
   );
@@ -99,7 +100,7 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 5,
     marginVertical: 8,
-    backgroundColor: 'white',
+    backgroundColor: '#fff',
   },
   planInfo: {
     flex: 1,
@@ -111,5 +112,6 @@ const styles = StyleSheet.create({
   },
   deleteIcon: {
     marginLeft: 16,
+    marginRight: 11,
   },
 });
