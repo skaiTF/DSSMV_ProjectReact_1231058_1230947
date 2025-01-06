@@ -1,25 +1,57 @@
-import React, { useLayoutEffect, useState } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, Button, TouchableOpacity } from 'react-native';
-import { useRoute, useNavigation } from '@react-navigation/native';
-import { removeFavorite } from '@/api/restDB';
+import { useFocusEffect, useRoute, useNavigation } from '@react-navigation/native';
+import { getFavorites, removeFavorite } from '@/api/restDB';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
 
 export default function FavoriteExerciseDetails() {
+    interface Favorite {
+        _id: string;
+        name: string;
+        target: string;
+        bodyPart: string;
+        secondaryMuscles: string;
+        equipment: string;
+        instructions: string;
+        gifUrl: string;
+    }
+    
     const route = useRoute();
     const navigation = useNavigation<any>();
+    const [favorites, setFavorites] = useState<Favorite[]>([]);
     const { exercise } = route.params;
 
-    const handleRemoveFavorite = async () => {
+    const fetchFavorites = async () => {
         try {
-          await removeFavorite(exercise._id);
+          const favoriteData = await getFavorites();
+          setFavorites(favoriteData);
+        } catch (error) {
+          console.error('Failed to fetch favorites:', error);
+        }
+    };
+
+    useFocusEffect(
+        useCallback(() => {
+          fetchFavorites();
+        }, [])
+    );
+
+    const handleRemoveFavorite = async (index: number) => {
+        const favoriteToRemove = favorites[index];
+        if (!favoriteToRemove || !favoriteToRemove._id) {
+          console.error('Invalid favorite:', favoriteToRemove);
+          return;
+        }
+        try {
+          await removeFavorite(favoriteToRemove._id);
+          setFavorites((prevFavorites) => prevFavorites.filter((_, i) => i !== index));
           alert('Exercise removed from favorites!');
-          navigation.navigate('favorites');
         } catch (error) {
           console.error('Failed to remove favorite:', error);
         }
-    };
+      };
 
     useLayoutEffect(() => {
         navigation.setOptions({
@@ -32,14 +64,14 @@ export default function FavoriteExerciseDetails() {
             ),
             headerRight: () => (
                 <View style={styles.favoriteButton}>
-                    <TouchableOpacity onPress={handleRemoveFavorite}>
+                    <TouchableOpacity onPress={() => handleRemoveFavorite(favorites.findIndex(fav => fav._id === exercise._id))}>
                         <FontAwesome name="star" size={24} color="#f4a5ae" />
                     </TouchableOpacity>
                 </View>
             ),
             title: 'Exercise Details',
         });
-    }, [navigation]);
+    }, [navigation, favorites, exercise]);
 
     return (
         <View style={styles.container}>
