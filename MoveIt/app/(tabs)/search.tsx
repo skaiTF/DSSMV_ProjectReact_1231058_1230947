@@ -63,9 +63,14 @@ export default function Search() {
                     <Ionicons name="arrow-back" size={24} color="darkgray" style={styles.backButton} />
                 </TouchableOpacity>
             ),
+            headerRight: () => (
+                <TouchableOpacity onPress={handleSearch}>
+                    <Ionicons name="search" size={24} color="darkgray" style={styles.searchButton} />
+                </TouchableOpacity>
+            ),
             title: 'Search',
         });
-    }, [navigation]);
+    }, [navigation, handleSearch]);
 
     useFocusEffect(
         useCallback(() => {
@@ -125,20 +130,19 @@ export default function Search() {
                     <Picker.Item key={index} label={muscle} value={muscle} />
                 ))}
             </Picker>
-            <Text></Text>
-            <Button title="Search" onPress={handleSearch} />
-            <Text></Text>
+            <View style={styles.separator} />
             <FlatList
                 data={results}
                 keyExtractor={(item) => item.id}
                 renderItem={({ item }) => (
                     <TouchableOpacity onPress={() => handleExercisePress(item)}>
                         <View style={styles.item}>
-                            <Text style={styles.title}>{item.name}</Text>
-                            <Text>{item.bodyPart}</Text>
-                            <Text>{item.equipment}</Text>
                             <Image source={{ uri: item.gifUrl }} style={styles.gif} />
-                            <Button title="Add to Favorites" onPress={() => handleAddFavorite(item)} />
+                                <View style={styles.exerciseInfo}>
+                                    <Text style={styles.title}>{item.name}</Text>
+                                    <Text style={styles.text}>{item.bodyPart}</Text>
+                                    <Text style={styles.text}>{item.equipment}</Text>
+                                </View>
                         </View>
                     </TouchableOpacity>
                 )}
@@ -158,21 +162,38 @@ const styles = StyleSheet.create({
         marginVertical: 8,
     },
     item: {
-        padding: 16,
-        marginVertical: 8,
-        borderRadius: 4,
-        backgroundColor: '#f9c2ff',
+        flexDirection: 'row',
+        alignItems: 'center',
+        padding: 15,
+        marginVertical: 5,
+        backgroundColor: 'white',
+        borderRadius: 5,
+    },
+    gif: {
+        width: 50,
+        height: 50,
+        marginRight: 8,
+    },
+    exerciseInfo: {
+        flex: 1,
     },
     title: {
         fontSize: 18,
         fontWeight: 'bold',
-        color: '#fff',
+        color: '#000',
     },
-    gif: {
-        width: '100%',
-        height: 200,
-        resizeMode: 'contain',
+    text: {
+        fontSize: 14,
+        color: '#000',
+    },
+    separator: {
+        height: 1,
+        backgroundColor: '#f4a5ae',
         marginVertical: 8,
+    },
+    searchButton: {
+        marginRight: 14,
+        marginLeft: 8,
     },
     backButton: {
         marginLeft: 14,
