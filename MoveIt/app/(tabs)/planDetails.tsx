@@ -1,6 +1,6 @@
 import React, { useLayoutEffect } from 'react';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, Button, Touchable } from 'react-native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import FontAwesome from '@expo/vector-icons/FontAwesome';
@@ -14,7 +14,7 @@ export default function PlanDetails() {
   const [minutes, seconds] = plan.rest.split(':').map(Number);
   const restTimeInSeconds = minutes * 60 + seconds;
 
-  const handleExercisePress = (exercise: Exercise) => {
+  const handleExercisePress = (exercise) => {
     navigation.navigate('planExerciseDetails', { exercise, plan });
   };
 
@@ -47,7 +47,7 @@ export default function PlanDetails() {
       ),
       title: 'Plan Details',
     });
-}, [navigation]);
+  }, [navigation, plan]);
 
   return (
     <View style={styles.container}>
@@ -78,12 +78,6 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 16,
     backgroundColor: '#25292e',
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 16,
   },
   title: {
     fontSize: 24,
