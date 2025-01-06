@@ -90,6 +90,7 @@ export default function Search() {
 
     return (
         <View style={styles.container}>
+            <View style={styles.separator} />
             <Picker
                 selectedValue={equipmentQuery}
                 onValueChange={(itemValue) => setEquipmentQuery(itemValue)}
