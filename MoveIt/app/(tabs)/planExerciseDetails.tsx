@@ -20,7 +20,7 @@ export default function PlanExerciseDetails() {
             ),
             title: 'Exercise Details',
         });
-    }, [navigation]);
+    }, [navigation, plan]);
 
     return (
         <View style={styles.container}>
