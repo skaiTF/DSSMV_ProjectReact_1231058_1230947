@@ -45,13 +45,22 @@ export default function EditPlan() {
     const formattedRestTime = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
 
     const updatedPlan = {
-      ...plan,
       name: planName,
       exercises: selectedExercises,
       rest: formattedRestTime,
     };
+
+    try {
+      console.log('Editing training plan:', updatedPlan);
+      console.log('Plan ID:', plan._id);
+      await editTrainingPlan(plan._id, updatedPlan);
+      alert('Training plan updated successfully!');
+      navigation.navigate('planDetails', { plan: { ...plan, ...updatedPlan } });
+    } catch (error) {
+      console.error('Failed to update training plan:', error);
+    }
   };
-  
+
   useLayoutEffect(() => {
     navigation.setOptions({
       headerLeft: () => (
@@ -70,7 +79,7 @@ export default function EditPlan() {
       ),
       title: 'Edit Plan',
     });
-  }, [navigation]);
+  }, [navigation, handleEditPlan]);
 
   return (
     <View style={styles.container}>
