@@ -1,10 +1,10 @@
 import React, { useLayoutEffect } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 
-export default function searchExerciseDetails() {
+export default function SearchExerciseDetails() {
     const route = useRoute();
     const navigation = useNavigation<any>();
     const { exercise } = route.params;
@@ -24,10 +24,10 @@ export default function searchExerciseDetails() {
     }, [navigation]);
 
     return (
-        <View style={styles.container}>
+        <ScrollView contentContainerStyle={styles.container}>
             <View style={styles.item}>
-                <Image source={{ uri: exercise.gifUrl }} style={styles.gif} />
                 <Text style={styles.title}>{exercise.name}</Text>
+                <Image source={{ uri: exercise.gifUrl }} style={styles.gif} />
                 <Text style={styles.text}></Text>
                 <Text style={styles.text}>{exercise.equipment}</Text>
                 <Text style={styles.text}>{exercise.target}</Text>
@@ -36,34 +36,35 @@ export default function searchExerciseDetails() {
                 <Text style={styles.text}></Text>
                 <Text style={styles.text}>Instructions: {exercise.instructions}</Text>
             </View>
-        </View>
+        </ScrollView>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
-        flex: 1,
+        flexGrow: 1,
         padding: 16,
         backgroundColor: '#25292e',
     },
     item: {
         padding: 16,
+        borderRadius: 5,
         marginVertical: 8,
-        backgroundColor: '#f9c2ff',
+        backgroundColor: '#fff',
     },
     gif: {
         width: '100%',
-        height: 200,
+        height: 328,
         resizeMode: 'contain',
         marginVertical: 8,
     },
     title: {
-        fontSize: 18,
+        fontSize: 25,
         fontWeight: 'bold',
-        color: '#fff',
+        color: '#25292e',
     },
     text: {
-        color: '#fff',
+        color: '#25292e',
     },
     backButton: {
         marginLeft: 14,
