@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useLayoutEffect, useCallback } from 'react';
-import { View, Text, StyleSheet, Button, TouchableOpacity } from 'react-native';
+import React, { useState, useLayoutEffect, useCallback } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import { useFocusEffect, useRoute, useNavigation } from '@react-navigation/native';
 import { getFavorites, removeFavorite } from '@/api/restDB';
 import { Image } from 'expo-image';
@@ -74,7 +74,7 @@ export default function FavoriteExerciseDetails() {
     }, [navigation, favorites, exercise]);
 
     return (
-        <View style={styles.container}>
+        <ScrollView contentContainerStyle={styles.container}>
             <View style={styles.item}>
                 <Text style={styles.title}>{exercise.name}</Text>
                 <Image source={{ uri: exercise.gifUrl }} style={styles.gif} />
@@ -86,9 +86,8 @@ export default function FavoriteExerciseDetails() {
                 <Text style={styles.text}>{exercise.secondaryMuscles}</Text>
                 <Text></Text>
                 <Text style={styles.instructions}>Instructions: {exercise.instructions}</Text>
-                <Text></Text>
             </View>
-        </View>
+        </ScrollView>
     );
 }
 

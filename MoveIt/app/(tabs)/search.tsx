@@ -1,5 +1,5 @@
 import React, { useState, useLayoutEffect, useEffect, useCallback } from 'react';
-import { View, StyleSheet, FlatList, TouchableOpacity, Text, Button, Alert } from 'react-native';
+import { View, StyleSheet, FlatList, TouchableOpacity, Text, Alert } from 'react-native';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { getExercises } from '@/api/exerciseDB';
 import { addFavorite } from '@/api/restDB';
@@ -9,11 +9,14 @@ import { Picker } from '@react-native-picker/picker';
 
 export default function Search() {
     const navigation = useNavigation<any>();
+
     const [exercises, setExercises] = useState([]);
+
+    const [equipmentQuery, setEquipmentQuery] = useState('');
     const [targetQuery, setTargetQuery] = useState('');
     const [bodyPartQuery, setBodyPartQuery] = useState('');
     const [secondaryMusclesQuery, setSecondaryMusclesQuery] = useState('');
-    const [equipmentQuery, setEquipmentQuery] = useState('');
+    
     const [results, setResults] = useState([]);
 
     useEffect(() => {
@@ -27,6 +30,10 @@ export default function Search() {
         }
         fetchExercises();
     }, []);
+
+    useEffect(() => {
+        handleSearch();
+    } , [equipmentQuery, targetQuery, bodyPartQuery, secondaryMusclesQuery]);
 
     const handleSearch = () => {
         const filteredData = exercises.filter((exercise) => {
@@ -63,14 +70,9 @@ export default function Search() {
                     <Ionicons name="arrow-back" size={24} color="darkgray" style={styles.backButton} />
                 </TouchableOpacity>
             ),
-            headerRight: () => (
-                <TouchableOpacity onPress={handleSearch}>
-                    <Ionicons name="search" size={24} color="darkgray" style={styles.searchButton} />
-                </TouchableOpacity>
-            ),
             title: 'Search',
         });
-    }, [navigation, handleSearch]);
+    }, [navigation]);
 
     useFocusEffect(
         useCallback(() => {
@@ -78,8 +80,8 @@ export default function Search() {
             setBodyPartQuery('');
             setSecondaryMusclesQuery('');
             setEquipmentQuery('');
-            setResults([]);
-        }, [])
+            setResults(exercises);
+        }, [exercises])
     );
 
     // Criar opções únicas para pickers
@@ -191,10 +193,6 @@ const styles = StyleSheet.create({
         height: 1,
         backgroundColor: '#f4a5ae',
         marginVertical: 8,
-    },
-    searchButton: {
-        marginRight: 14,
-        marginLeft: 8,
     },
     backButton: {
         marginLeft: 14,

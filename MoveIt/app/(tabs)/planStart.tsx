@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useLayoutEffect, useCallback } from 'react';
-import { View, Text, StyleSheet, Button, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useRoute, useNavigation, useFocusEffect } from '@react-navigation/native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
@@ -11,6 +11,8 @@ export default function PlanStart() {
   const [currentExerciseIndex, setCurrentExerciseIndex] = useState(0);
   const [isResting, setIsResting] = useState(false);
   const [restTime, setRestTime] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isStopped, setIsStopped] = useState(false);
 
   const currentExercise = plan.exercises[currentExerciseIndex];
   const nextExercise = plan.exercises[currentExerciseIndex + 1];
@@ -21,7 +23,7 @@ export default function PlanStart() {
   }, [plan.rest]);
 
   useEffect(() => {
-    if (isResting && restTime > 0) {
+    if (isResting && restTime > 0 && !isPaused) {
       const timer = setInterval(() => {
         setRestTime((prevTime) => prevTime - 1);
       }, 1000);
@@ -31,7 +33,7 @@ export default function PlanStart() {
       setIsResting(false);
       setCurrentExerciseIndex((prevIndex) => prevIndex + 1);
     }
-  }, [isResting, restTime]);
+  }, [isResting, restTime, isPaused]);
 
   const handleCompleteExercise = () => {
     if (currentExerciseIndex < plan.exercises.length - 1) {
@@ -47,23 +49,38 @@ export default function PlanStart() {
     navigation.navigate('plans');
   };
 
+  const handlePausePlan = () => {
+    setIsPaused(!isPaused);
+  };
+
+  const handleStopPlan = () => {
+    setIsStopped(true);
+    navigation.navigate('planDetails', { plan });
+  };
+
   useLayoutEffect(() => {
     navigation.setOptions({
-      headerLeft: () => (
-        <View style={styles.backButton}>
-          <TouchableOpacity onPress={() => navigation.navigate('planDetails', { plan })}>
-            <Ionicons name="arrow-back" size={24} color="darkgray" />
+      headerRight: () => (
+        <View style={styles.headerRightButtons}>
+          {isResting && (
+            <TouchableOpacity onPress={handlePausePlan} style={styles.pauseButton}>
+              <Ionicons name={isPaused ? 'play' : 'pause'} size={24} color="#f4a5ae" />
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity onPress={handleStopPlan} style={styles.stopButton}>
+            <Ionicons name="stop" size={24} color="#f4a5ae" />
           </TouchableOpacity>
         </View>
       ),
       title: planName,
     });
-  }, [navigation, planName]);
+  }, [navigation, planName, isPaused, isResting]);
 
   useFocusEffect(
     useCallback(() => {
       setCurrentExerciseIndex(0);
       setIsResting(false);
+      setIsPaused(false);
       const [minutes, seconds] = plan.rest.split(':').map(Number);
       setRestTime(minutes * 60 + seconds);
     }, [plan.rest])
@@ -184,8 +201,16 @@ const styles = StyleSheet.create({
     marginRight: 8,
     fontWeight: 'bold',
   },
-  backButton: {
-    marginLeft: 14,
-    marginRight: 8,
+  headerRightButtons: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  pauseButton: {
+    marginRight: 4,
+    marginLeft: 8,
+  },
+  stopButton: {
+    marginRight: 14,
+    marginLeft: 8,
   },
 });

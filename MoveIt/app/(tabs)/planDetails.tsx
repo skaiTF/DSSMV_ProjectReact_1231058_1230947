@@ -22,7 +22,7 @@ export default function PlanDetails() {
     navigation.navigate('planStart', { plan, planName: plan.name });
   };
 
-  const handleEditPlan = () => {
+  const handleEditPlan = (plan) => {
     navigation.navigate('planEdit', { plan });
   };
 
@@ -37,7 +37,7 @@ export default function PlanDetails() {
       ),
       headerRight: () => (
         <View style={styles.headerRightButtons}>
-          <TouchableOpacity onPress={handleEditPlan} style={styles.editButton}>
+          <TouchableOpacity onPress={() => handleEditPlan(plan)} style={styles.editButton}>
             <FontAwesome name="pencil-square-o" size={24} color="#f4a5ae" />
           </TouchableOpacity>
           <TouchableOpacity onPress={handleStartPlan} style={styles.playButton}>
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   playButton: {
-    marginRight: 13,
+    marginRight: 14,
     marginLeft: 8,
   },
   editButton: {
