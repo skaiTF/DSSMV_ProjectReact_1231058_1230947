@@ -65,7 +65,7 @@ export default function EditPlan() {
     navigation.setOptions({
       headerLeft: () => (
         <View style={styles.backButton}>
-          <TouchableOpacity onPress={() => navigation.navigate('plans')}>
+          <TouchableOpacity onPress={() => navigation.navigate('planDetails', { plan })}>
             <Ionicons name="arrow-back" size={24} color="darkgray" />
           </TouchableOpacity>
         </View>

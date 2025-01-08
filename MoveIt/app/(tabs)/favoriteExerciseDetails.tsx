@@ -17,8 +17,18 @@ export default function FavoriteExerciseDetails() {
         instructions: string;
         gifUrl: string;
     }
+    interface Exercise {
+        _id: string;
+        name: string;
+        target: string;
+        bodyPart: string;
+        secondaryMuscles: string;
+        equipment: string;
+        instructions: string;
+        gifUrl: string;
+    }
     
-    const route = useRoute();
+    const route = useRoute<RouteProp<{ params: { exercise: Exercise } }, 'params'>>();
     const navigation = useNavigation<any>();
     const [favorites, setFavorites] = useState<Favorite[]>([]);
     const { exercise } = route.params;
@@ -51,7 +61,7 @@ export default function FavoriteExerciseDetails() {
         } catch (error) {
           console.error('Failed to remove favorite:', error);
         }
-      };
+    };
 
     useLayoutEffect(() => {
         navigation.setOptions({
