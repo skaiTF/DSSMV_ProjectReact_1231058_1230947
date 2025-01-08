@@ -31,6 +31,13 @@ export default function EditPlan() {
     fetchExercises();
   }, []);
 
+  useEffect(() => {
+    setSelectedExercises(plan.exercises);
+    setPlanName(plan.name);
+    const [minutes, seconds] = plan.rest.split(':').map(Number);
+    setRestTime(minutes * 60 + seconds);
+  }, [plan]);
+
   const handleSelectExercise = (exercise) => {
     if (selectedExercises.some((e) => e.id === exercise.id)) {
       setSelectedExercises(selectedExercises.filter((e) => e.id !== exercise.id));

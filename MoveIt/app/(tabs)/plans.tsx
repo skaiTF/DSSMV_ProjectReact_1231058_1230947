@@ -13,7 +13,8 @@ export default function Tab() {
   const fetchTrainingPlans = async () => {
     try {
       const trainingPlanData = await getTrainingPlans();
-      setTrainingPlans(trainingPlanData);
+      const sortedPlans = trainingPlanData.sort((a, b) => a.name.localeCompare(b.name));
+      setTrainingPlans(sortedPlans);
     } catch (error) {
       console.error('Failed to fetch training plans:', error);
     }
@@ -25,14 +26,29 @@ export default function Tab() {
       return;
     }
 
-    try {
-      await deleteTrainingPlan(planId);
-      setTrainingPlans((prevPlans) => prevPlans.filter((plan) => plan._id !== planId));
-      Alert.alert('Success', 'Training plan deleted successfully!');
-    } catch (error) {
-      console.error('Failed to delete training plan:', error);
-      Alert.alert('Error', 'Failed to delete training plan.');
-    }
+    Alert.alert('Confirm Deletion', 'Are you sure you want to delete this training plan?',
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: async () => {
+            try {
+              await deleteTrainingPlan(planId);
+              setTrainingPlans((prevPlans) => prevPlans.filter((plan) => plan._id !== planId));
+              Alert.alert('Success', 'Training plan deleted successfully!');
+            } catch (error) {
+              console.error('Failed to delete training plan:', error);
+              Alert.alert('Error', 'Failed to delete training plan.');
+            }
+          },
+        },
+      ],
+      { cancelable: true}
+    );
   };
 
   useFocusEffect(
