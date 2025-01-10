@@ -126,18 +126,18 @@ export async function deleteTrainingPlan(id: string) {
 
 export async function editTrainingPlan(id: string, trainingPlan: TrainingPlan) {
   try {
-  console.log('Editing training plan:', trainingPlan);
+    console.log('Editing training plan:', trainingPlan);
 
-  const { name, exercises, rest } = trainingPlan;
-  if (!name || !exercises || !rest) {
-    throw new Error('Invalid training plan data');
-  }
+    const { name, exercises, rest } = trainingPlan;
+    if (!name || !exercises || !rest) {
+      throw new Error('Invalid training plan data');
+    }
 
-  console.log('Training plan data to be sent:', { name, exercises, rest });
+    console.log('Training plan data to be sent:', { name, exercises, rest });
 
-  const response = await apiClient.put(`/rest/planosdetreino/${id}`, { name, exercises, rest });
-  console.log('API response:', response.data);
-  return response.data;
+    const response = await apiClient.put(`/rest/planosdetreino/${id}`, { name, exercises, rest });
+    console.log('API response:', response.data);
+    return response.data;
   } catch (error) {
     if (axios.isAxiosError(error)) {
       console.error('Error editing training plan:', error.response?.data || error.message);

@@ -2,15 +2,31 @@ import React, { useState, useLayoutEffect, useEffect, useCallback } from 'react'
 import { View, StyleSheet, FlatList, TouchableOpacity, Text, Alert } from 'react-native';
 import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { getExercises } from '@/api/exerciseDB';
-import { addFavorite } from '@/api/restDB';
+import { addFavorite, getFavorites, removeFavorite } from '@/api/restDB';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
+import FontAwesome from '@expo/vector-icons/FontAwesome';
 import { Picker } from '@react-native-picker/picker';
 
 export default function Search() {
+    interface Exercise {
+        id: string;
+        name: string;
+        target: string;
+        bodyPart: string;
+        secondaryMuscles: string;
+        equipment: string;
+        instructions: string;
+        gifUrl: string;
+      }
+      interface Favorite extends Exercise {
+        _id: string;
+      }
+
     const navigation = useNavigation<any>();
 
     const [exercises, setExercises] = useState([]);
+    const [favorites, setFavorites] = useState([]);
 
     const [equipmentQuery, setEquipmentQuery] = useState('');
     const [targetQuery, setTargetQuery] = useState('');
@@ -30,6 +46,41 @@ export default function Search() {
         }
         fetchExercises();
     }, []);
+
+    const fetchFavorites = async () => {
+        try {
+            const favoriteData = await getFavorites();
+            setFavorites(favoriteData);
+        } catch (error) {
+            console.error('Failed to fetch favorites:', error);
+        }
+    };
+
+    useFocusEffect(
+        useCallback(() => {
+            fetchFavorites();
+        }, [])
+    );
+
+    const handleAddFavorite = async (exercise: Exercise) => {
+        try {
+            await addFavorite(exercise);
+            alert('Exercise added to favorites!');
+            fetchFavorites();
+        } catch (error) {
+            console.error('Failed to add favorite:', error);
+        }
+    };
+
+    const handleRemoveFavorite = async (exercise: Exercise) => {
+        try {
+            await removeFavorite(exercise._id);
+            alert('Exercise removed from favorites!');
+            fetchFavorites();
+        } catch (error) {
+            console.error('Failed to add favorite:', error);
+        }
+    };
 
     useEffect(() => {
         handleSearch();
@@ -51,15 +102,6 @@ export default function Search() {
 
     const handleExercisePress = (exercise) => {
         navigation.navigate('searchExerciseDetails', { exercise });
-    };
-
-    const handleAddFavorite = async (exercise) => {
-        try {
-            await addFavorite(exercise);
-            Alert.alert('Success', 'Exercise added to favorites!');
-        } catch (error) {
-            console.error('Failed to add favorite:', error);
-        }
     };
 
     // Voltar para a página anterior
@@ -137,18 +179,36 @@ export default function Search() {
             <FlatList
                 data={results}
                 keyExtractor={(item) => item.id}
-                renderItem={({ item }) => (
-                    <TouchableOpacity onPress={() => handleExercisePress(item)}>
-                        <View style={styles.item}>
-                            <Image source={{ uri: item.gifUrl }} style={styles.gif} />
+                renderItem={({ item }) => {
+                    const favorite = favorites.find(fav => fav.id === item.id);
+                    return (
+                        <TouchableOpacity onPress={() => handleExercisePress(item)}>
+                            <View style={styles.item}>
+                                <Image source={{ uri: item.gifUrl }} style={styles.gif} />
                                 <View style={styles.exerciseInfo}>
                                     <Text style={styles.title}>{item.name}</Text>
                                     <Text style={styles.text}>{item.bodyPart}</Text>
                                     <Text style={styles.text}>{item.equipment}</Text>
                                 </View>
-                        </View>
-                    </TouchableOpacity>
-                )}
+                                {favorite ? (
+                                    <TouchableOpacity
+                                        style={styles.favoriteButton}
+                                        onPress={() => handleRemoveFavorite(favorite)}
+                                    >
+                                        <FontAwesome name="star" size={30} color="#f4a5ae" />
+                                    </TouchableOpacity>
+                                ) : (
+                                    <TouchableOpacity
+                                        style={styles.favoriteButton}
+                                        onPress={() => handleAddFavorite(item)}
+                                    >
+                                        <FontAwesome name="star-o" size={30} color="#25292e" />
+                                    </TouchableOpacity>
+                                )}
+                            </View>
+                        </TouchableOpacity>
+                    );
+                }}
             />
         </View>
     );
@@ -162,7 +222,7 @@ const styles = StyleSheet.create({
     },
     picker: {
         backgroundColor: '#fff',
-        marginVertical: 8,
+        marginVertical: 5,
     },
     item: {
         flexDirection: 'row',
@@ -192,10 +252,14 @@ const styles = StyleSheet.create({
     separator: {
         height: 1,
         backgroundColor: '#f4a5ae',
-        marginVertical: 8,
+        marginVertical: 5,
     },
     backButton: {
         marginLeft: 14,
         marginRight: 8,
+    },
+    favoriteButton: {
+        padding: 10,
+        marginLeft: 8,
     },
 });

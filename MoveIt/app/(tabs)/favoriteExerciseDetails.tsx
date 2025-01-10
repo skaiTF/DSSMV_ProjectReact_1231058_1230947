@@ -1,6 +1,6 @@
 import React, { useState, useLayoutEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
-import { useFocusEffect, useRoute, useNavigation } from '@react-navigation/native';
+import { useFocusEffect, useRoute, useNavigation, RouteProp } from '@react-navigation/native';
 import { getFavorites, removeFavorite } from '@/api/restDB';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
@@ -35,31 +35,32 @@ export default function FavoriteExerciseDetails() {
 
     const fetchFavorites = async () => {
         try {
-          const favoriteData = await getFavorites();
-          setFavorites(favoriteData);
+            const favoriteData = await getFavorites();
+            setFavorites(favoriteData);
         } catch (error) {
-          console.error('Failed to fetch favorites:', error);
+            console.error('Failed to fetch favorites:', error);
         }
     };
 
     useFocusEffect(
         useCallback(() => {
-          fetchFavorites();
+            fetchFavorites();
         }, [])
     );
 
     const handleRemoveFavorite = async (index: number) => {
         const favoriteToRemove = favorites[index];
         if (!favoriteToRemove || !favoriteToRemove._id) {
-          console.error('Invalid favorite:', favoriteToRemove);
-          return;
+            console.error('Invalid favorite:', favoriteToRemove);
+            return;
         }
         try {
-          await removeFavorite(favoriteToRemove._id);
-          setFavorites((prevFavorites) => prevFavorites.filter((_, i) => i !== index));
-          alert('Exercise removed from favorites!');
+            await removeFavorite(favoriteToRemove._id);
+            setFavorites((prevFavorites) => prevFavorites.filter((_, i) => i !== index));
+            alert('Exercise removed from favorites!');
+            navigation.navigate('favorites');
         } catch (error) {
-          console.error('Failed to remove favorite:', error);
+            console.error('Failed to remove favorite:', error);
         }
     };
 
