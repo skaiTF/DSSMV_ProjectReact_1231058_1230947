@@ -28,10 +28,16 @@ class "Training plans" as plans {
     - Rest Time
 }
 
+class "Favorites" as favs {
+    - Exercises
+}
+
 
 
 ' Associations
 App "1" -down- "1..*" Exercises : offers >
 App "1" -left- "0..*" plans : defines >
 plans "1" -right- "1..*" Exercises : contains >
+App "1" -right- "1..*" favs : has >
+favs "1" -down- "1..*" Exercises : contains >
 @enduml
