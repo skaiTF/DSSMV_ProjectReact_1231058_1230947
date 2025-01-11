@@ -107,6 +107,18 @@ export async function getTrainingPlans() {
   }
 }
 
+export async function getTrainingPlan(_id: string) {
+  try {
+    const response = await apiClient.get(`/rest/planosdetreino/${_id}`);
+    return response.data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      console.error('Error fetching training plan:', error.response?.data || error.message);
+    }
+    throw error;
+  }
+}
+
 export async function addTrainingPlan(trainingPlan: TrainingPlan) {
   try {
     console.log('Adding training plan:', trainingPlan);
