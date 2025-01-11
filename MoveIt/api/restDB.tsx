@@ -5,12 +5,12 @@ import axios from 'axios';
 //const API_KEY = 'a00e231be8fa19c7ae97b193dc93b5c3c8ef0';
 
 // db2
-const API_URL = 'https://moveit2-1053.restdb.io/';
-const API_KEY = '4279c96f5f584778156f1429daa54471495c6';
+//const API_URL = 'https://moveit2-1053.restdb.io/';
+//const API_KEY = '4279c96f5f584778156f1429daa54471495c6';
 
 // db3
-//const API_URL = 'https://moveit3-adca.restdb.io/';
-//const API_KEY = 'cd9ece0acb148711c656cab753181c34dba1f';
+const API_URL = 'https://moveit3-adca.restdb.io/';
+const API_KEY = 'cd9ece0acb148711c656cab753181c34dba1f';
 
 const apiClient = axios.create({
   baseURL: API_URL,
@@ -70,6 +70,19 @@ export async function getFavorites() {
     throw error;
   }
 }
+
+export async function getFavorite(_id: string) {
+  try {
+    const response = await apiClient.get(`/rest/favoritos/${_id}`);
+    return response.data;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      console.error('Error fetching favorite exercise:', error.response?.data || error.message);
+    }
+    throw error;
+  }
+}
+
 export async function removeFavorite(id: string) {
   try {
     const response = await apiClient.delete(`/rest/favoritos/${id}`);
