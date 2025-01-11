@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect, forwardRef, useImperativeHandle } from 'react';
 import { View, Text, StyleSheet, FlatList, Button, TextInput, TouchableOpacity, Image } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
 import { useNavigation } from '@react-navigation/native';
@@ -6,7 +6,7 @@ import { Ionicons, Octicons } from '@expo/vector-icons';
 import { getExercises } from '@/api/exerciseDB';
 import { addTrainingPlan } from '@/api/restDB';
 
-export default function CreatePlan() {
+const CreatePlan = forwardRef((props, ref) => {
   const [exercises, setExercises] = useState([]);
   const [selectedExercises, setSelectedExercises] = useState([]);
   const [planName, setPlanName] = useState('');
@@ -81,7 +81,7 @@ export default function CreatePlan() {
       ),
       headerRight: () => (
         <View style={styles.createButton}>
-          <TouchableOpacity onPress={handleCreatePlan}>
+          <TouchableOpacity onPress={handleCreatePlan} testID="create-plan-button">
             <Octicons name="check" size={26} color="#f4a5ae" />
           </TouchableOpacity>
         </View>
@@ -89,6 +89,10 @@ export default function CreatePlan() {
       title: 'Create Plan',
     });
   }, [navigation, planName, handleCreatePlan]);
+
+  useImperativeHandle(ref, () => ({
+    handleCreatePlan
+  }));
 
   return (
     <View style={styles.container}>
@@ -131,7 +135,7 @@ export default function CreatePlan() {
       />
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   container: {
@@ -206,3 +210,5 @@ const styles = StyleSheet.create({
     marginLeft: 8,
   }
 });
+
+export default CreatePlan;
