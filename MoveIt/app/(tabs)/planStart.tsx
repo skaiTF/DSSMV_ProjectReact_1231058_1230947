@@ -13,6 +13,7 @@ export default function PlanStart() {
   const [restTime, setRestTime] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isStopped, setIsStopped] = useState(false);
+  const [showRestTime, setShowRestTime] = useState(false);
 
   const currentExercise = plan.exercises[currentExerciseIndex];
   const nextExercise = plan.exercises[currentExerciseIndex + 1];
@@ -40,6 +41,7 @@ export default function PlanStart() {
       const [minutes, seconds] = plan.rest.split(':').map(Number);
       setRestTime(minutes * 60 + seconds);
       setIsResting(true);
+      setShowRestTime(true);
     } else {
       navigation.navigate('planDetails', { plan });
     }
@@ -95,34 +97,40 @@ export default function PlanStart() {
           <Text style={styles.text}>{currentExercise.equipment}</Text>
           {nextExercise ? (
             <>
-              <View style={styles.nextExerciseItem}>
-                <Image source={{ uri: nextExercise.gifUrl }} style={styles.nextExerciseGif} />
-                <View style={styles.nextExerciseInfo}>
-                  <Text style={styles.nextExerciseName}>{nextExercise.name}</Text>
-                  <Text style={styles.nextExerciseText}>{nextExercise.bodyPart}</Text>
-                  <Text style={styles.nextExerciseText}>{nextExercise.equipment}</Text>
-                </View>
-                <TouchableOpacity
-                  style={styles.nextButton}
-                  onPress={handleCompleteExercise}
-                >
-                  <Text style={styles.nextButtonText}>Next</Text>
-                  <Ionicons name="play-skip-forward" size={24} color="#f4a5ae" />
-                </TouchableOpacity>
-              </View>
+              <TouchableOpacity
+                style={styles.nextButton}
+                onPress={handleCompleteExercise}
+              >
+                <Text style={styles.nextButtonText}>NEXT</Text>
+                <Ionicons name="play-skip-forward" size={24} color="#f4a5ae" />
+              </TouchableOpacity>
             </>
           ) : (
             <TouchableOpacity
               style={styles.nextButton}
               onPress={handleFinishPlan}
             >
-              <Text style={styles.nextButtonText}>Finish Plan</Text>
+              <Text style={styles.nextButtonText}>FINISH</Text>
               <Ionicons name="checkmark" size={24} color="#f4a5ae" />
             </TouchableOpacity>
           )}
         </>
       ) : (
-        <Text style={styles.restTime}>Rest Time: {restTime} seconds</Text>
+        <>
+        <View style={styles.restContainer}>
+          <Text style={styles.rest}>REST</Text>
+          <Text style={styles.restTime}>{restTime}s</Text>
+          <Text style={styles.nextButtonText}>Next Exercise:</Text>
+        </View>
+        <View style={styles.nextExerciseItem}>
+          <Image source={{ uri: nextExercise.gifUrl }} style={styles.nextExerciseGif} />
+          <View style={styles.nextExerciseInfo}>
+            <Text style={styles.nextExerciseName}>{nextExercise.name}</Text>
+            <Text style={styles.nextExerciseText}>{nextExercise.bodyPart}</Text>
+            <Text style={styles.nextExerciseText}>{nextExercise.equipment}</Text>
+          </View>
+        </View>
+        </>
       )}
     </View>
   );
@@ -153,11 +161,6 @@ const styles = StyleSheet.create({
     color: '#fff',
     marginBottom: 16,
   },
-  restTime: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    color: '#fff',
-  },
   nextExerciseTitle: {
     fontSize: 18,
     fontWeight: 'bold',
@@ -168,7 +171,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     padding: 15,
-    marginVertical: 40,
     backgroundColor: 'white',
     borderRadius: 5,
   },
@@ -190,10 +192,10 @@ const styles = StyleSheet.create({
     color: '#000',
   },
   nextButton: {
+    flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 10,
-    flexDirection: 'row',
+    marginVertical: 40,
   },
   nextButtonText: {
     fontSize: 18,
@@ -212,5 +214,21 @@ const styles = StyleSheet.create({
   stopButton: {
     marginRight: 14,
     marginLeft: 8,
+  },
+  restContainer: {
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  rest: {
+    fontSize: 40,
+    fontWeight: 'bold',
+    color: '#fff',
+    marginBottom: 50,
+  },
+  restTime: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#fff',
+    marginBottom: 300,
   },
 });

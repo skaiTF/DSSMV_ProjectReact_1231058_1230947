@@ -1,4 +1,5 @@
 import FontAwesome from '@expo/vector-icons/FontAwesome';
+import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import { Tabs } from 'expo-router';
 
 export default function TabLayout() {
@@ -17,22 +18,22 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <FontAwesome size={28} name="home" color={color} />,
+          title: 'Exercises',
+          tabBarIcon: ({ color }) => <FontAwesome6 size={24} name="dumbbell" color={color} />,
         }}
       />
       <Tabs.Screen
         name="favorites"
         options={{
           title: 'Favorites',
-          tabBarIcon: ({ color }) => <FontAwesome size={28} name="star" color={color} />,
+          tabBarIcon: ({ color }) => <FontAwesome size={25} name="star" color={color} />,
         }}
       />
       <Tabs.Screen
         name="plans"
         options={{
           title: 'Training Plans',
-          tabBarIcon: ({ color }) => <FontAwesome size={28} name="list" color={color} />,
+          tabBarIcon: ({ color }) => <FontAwesome size={25} name="list" color={color} />,
         }}
       />
       <Tabs.Screen
