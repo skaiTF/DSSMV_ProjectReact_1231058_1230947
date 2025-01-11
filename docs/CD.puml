@@ -40,7 +40,7 @@ class FavoritesTab {
     + handleRemoveFavorite(index: number)
 }
 
-class HomeTab {
+class ExercisesTab {
     - exercises: Exercise[]
     + fetchExercises()
     + handleAddFavorite(exercise: Exercise)
@@ -59,8 +59,8 @@ RestDBApiClient --> Exercise
 RestDBApiClient --> TrainingPlan
 ExerciseDBApiClient --> Exercise
 FavoritesTab --o RestDBApiClient
-HomeTab --o RestDBApiClient
-HomeTab --o ExerciseDBApiClient
+ExercisesTab --o RestDBApiClient
+ExercisesTab --o ExerciseDBApiClient
 PlansTab --o RestDBApiClient
 AppLayout --o ExerciseDBApiClient
 TrainingPlan --* Exercise

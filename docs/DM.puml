@@ -25,7 +25,7 @@ class "Training plans" as plans {
     - Id
     - Name 
     - Exercises 
-    - Rest 
+    - Rest Time
 }
 
 

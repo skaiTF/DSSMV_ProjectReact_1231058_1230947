@@ -15,6 +15,10 @@ package "App" {
 (UC05 - Create a training plan) as (CreatePlan)
 (UC06 - Edit a training plan) as (EditPlan)
 (UC07 - Delete a training plan) as (DeletePlan)
+(UC08 - Execute a training plan) as (ExecutePlan)
+(UC09 - Add an exercise to favorites) as (AddFavorite)
+(UC10 - Remove an exercise from favorites) as (RemoveFavorite)
+(UC11 - Search for an exercise) as (Search)
 }
 
 user --> (GetExercises)
@@ -24,5 +28,9 @@ user --> (GetPlan)
 user --> (CreatePlan)
 user --> (EditPlan)
 user --> (DeletePlan)
+user --> (ExecutePlan)
+user --> (AddFavorite)
+user --> (RemoveFavorite)
+user --> (Search)
 
 @enduml
