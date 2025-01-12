@@ -4,11 +4,13 @@ skinparam classAttributeIconSize 0
 hide circle
 
 class RestDBApiClient {
+    + getFavorites()
     + addFavorite(exercise: Exercise)
+    + removeFavorite(id: string)
     + getTrainingPlans()
     + addTrainingPlan(trainingPlan: TrainingPlan)
-    + getFavorites()
-    + removeFavorite(id: string)
+    + editTrainingPlan(trainingPlan: TrainingPlan)
+    + deleteTrainingPlan(id: string)
 }
 
 class ExerciseDBApiClient {
@@ -37,6 +39,7 @@ class TrainingPlan {
 class FavoritesTab {
     - favorites: Exercise[]
     + fetchFavorites()
+    + handleAddFavorite(exercise: Exercise)
     + handleRemoveFavorite(index: number)
 }
 
@@ -44,11 +47,28 @@ class ExercisesTab {
     - exercises: Exercise[]
     + fetchExercises()
     + handleAddFavorite(exercise: Exercise)
+    + handleRemoveFavorite(index: number)
+}
+
+class ExerciseDetails {
+    - exercise: Exercise
+    + fetchExercise()
+    + handleAddFavorite()
+    + handleRemoveFavorite()
 }
 
 class PlansTab {
     - trainingPlans: TrainingPlan[]
     + fetchTrainingPlans()
+    + handleAddTrainingPlan(trainingPlan: TrainingPlan)
+    + handleRemoveTrainingPlan(index: number)
+}
+
+class PlanDetails {
+    - trainingPlan: TrainingPlan
+    + fetchTrainingPlan()
+    + handleEditTrainingPlan(trainingPlan: TrainingPlan)
+    + handleDeleteTrainingPlan()
 }
 
 class AppLayout {
@@ -64,4 +84,7 @@ ExercisesTab --o ExerciseDBApiClient
 PlansTab --o RestDBApiClient
 AppLayout --o ExerciseDBApiClient
 TrainingPlan --* Exercise
+ExerciseDetails --> Exercise
+PlanDetails --> Exercise
+PlanDetails --> TrainingPlan
 @enduml
