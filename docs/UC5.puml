@@ -1,0 +1,17 @@
+@startuml
+
+actor User
+participant System
+
+User -> System: 1. Enters training plan data
+User -> System: 2. Saves training plan data
+System -> System: 2.1. Validates training plan data
+alt Traing plan data: true
+    System -> System: 2.2. Stores training plan data
+    System --> User: return success
+else Training plan data: false
+    System --> User: return failure
+end
+
+@enduml
+

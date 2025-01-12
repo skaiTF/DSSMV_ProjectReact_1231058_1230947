@@ -1,0 +1,30 @@
+@startuml
+
+actor User
+participant index
+participant restDBApiClient
+participant restDB
+
+activate User
+User -> index: handleAddFavorite = async (exercise: Exercise)
+activate index
+index -> restDBApiClient: addFavorite(exercise)
+activate restDBApiClient
+restDBApiClient -> restDB: apiClient.post({ id, name, target, bodyPart, secondaryMuscles, equipment, instructions, gifUrl })
+activate restDB
+restDB --> restDBApiClient: success
+deactivate restDB
+restDBApiClient --> index: success
+deactivate restDBApiClient
+index -> index: fetchFavorites = async ()
+index -> restDBApiClient: getFavorites()
+activate restDBApiClient
+restDBApiClient -> restDB: apiClient.get()
+activate restDB
+restDB --> restDBApiClient: success
+deactivate restDB
+restDBApiClient --> index: success
+deactivate restDBApiClient
+index --> User: exercises
+deactivate index
+@enduml

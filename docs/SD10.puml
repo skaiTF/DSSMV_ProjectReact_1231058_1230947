@@ -1,0 +1,29 @@
+@startuml
+
+actor User
+participant favorites
+participant restDBApiClient
+participant restDB
+
+activate User
+User -> favorites:handleRemoveFavorite = async (favorites: number)
+activate favorites
+favorites -> restDBApiClient: removeFavorite(favoriteToRemove._id)
+activate restDBApiClient
+restDBApiClient -> restDB: apiClient.delete({id})
+restDB --> restDBApiClient: success
+deactivate restDB
+restDBApiClient --> favorites: success
+deactivate restDBApiClient
+favorites -> favorites: fetchFavorites = async ()
+favorites -> restDBApiClient: getFavorites()
+activate restDBApiClient
+restDBApiClient -> restDB: apiClient.get()
+activate restDB
+restDB --> restDBApiClient: success
+deactivate restDB
+restDBApiClient --> favorites: success
+deactivate restDBApiClient
+favorites --> User: favorites
+deactivate favorites
+@enduml

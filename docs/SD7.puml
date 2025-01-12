@@ -1,0 +1,30 @@
+@startuml
+
+actor User
+participant plans
+participant restDBApiClient
+participant restDB
+
+activate User
+User -> plans: handleDeletePlan = async (planId)
+activate plans
+plans -> restDBApiClient: deleteTrainingPlan(planId)
+activate restDBApiClient
+restDBApiClient -> restDB: apiClient.delete({id})
+activate restDB
+restDB --> restDBApiClient: success
+deactivate restDB
+restDBApiClient --> plans: success
+deactivate restDBApiClient
+plans -> plans: fetchTrainingPlans = async ()
+plans -> restDBApiClient: getTrainingPlans()
+activate restDBApiClient
+restDBApiClient -> restDB: apiClient.get()
+activate restDB
+restDB --> restDBApiClient: success
+deactivate restDB
+restDBApiClient --> plans: success
+deactivate restDBApiClient
+plans --> User: plans
+deactivate plans
+@enduml

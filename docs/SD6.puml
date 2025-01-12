@@ -1,0 +1,42 @@
+@startuml
+
+actor User
+participant plans
+participant planDetails
+participant planEdit
+participant restDBApiClient
+participant restDB
+
+activate User
+User -> plans: navigation.navigate('planDetails', { plan })
+activate plans
+plans --> User: planDetails
+deactivate plans
+User -> planDetails: navigation.navigate('planEdit', { plan })
+activate planDetails
+planDetails --> User: planEdit
+deactivate planDetails
+User -> planEdit: handleEditPlan = async ()
+activate planEdit
+planEdit -> restDBApiClient: editTrainingPlan(plan._id, updatedPlan)
+deactivate planEdit
+activate restDBApiClient
+restDBApiClient -> restDB: apiClient.put({ name, exercises, rest })
+activate restDB
+restDB --> restDBApiClient: success
+deactivate restDB
+restDBApiClient --> plans: success
+deactivate restDBApiClient
+activate plans
+plans -> plans: fetchTrainingPlans = async ()
+plans -> restDBApiClient: getTrainingPlans()
+activate restDBApiClient
+restDBApiClient -> restDB: apiClient.get()
+activate restDB
+restDB --> restDBApiClient: success
+deactivate restDB
+restDBApiClient --> plans: success
+deactivate restDBApiClient
+plans --> User: plans
+deactivate plans
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+
+actor User
+participant System
+
+User -> System: 1. Removes an exercise from favorites
+System -> System: 1.1. Validates exercise data
+alt Exercise data: true
+    System -> System: 1.2. Removes exercise from favorites
+    System --> User: return success
+else Exercise data: false
+    System --> User: return failure
+end
+
+@enduml

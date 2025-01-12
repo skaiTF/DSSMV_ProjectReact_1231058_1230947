@@ -1,0 +1,11 @@
+@startuml
+
+actor User
+participant index
+
+activate User
+User -> index: handleExercisePress = (exercise: Exercise)
+activate index
+index --> User: exercise
+deactivate index
+@enduml

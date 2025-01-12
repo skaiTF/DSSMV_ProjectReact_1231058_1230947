@@ -1,36 +1,38 @@
 @startuml
 'https://plantuml.com/use-case-diagram
 
-title Use Case Diagram
-
 left to right direction
 
 :User: as user
 
 package "App" {
-(UC01 - Get all exercises) as (GetExercises)
-(UC02 - Get an exercise) as (GetExercise)
-(UC03 - Get all training plans) as (GetPlans)
-(UC04 - Get a training plan) as (GetPlan)
-(UC05 - Create a training plan) as (CreatePlan)
-(UC06 - Edit a training plan) as (EditPlan)
-(UC07 - Delete a training plan) as (DeletePlan)
-(UC08 - Execute a training plan) as (ExecutePlan)
-(UC09 - Add an exercise to favorites) as (AddFavorite)
-(UC10 - Remove an exercise from favorites) as (RemoveFavorite)
-(UC11 - Search for an exercise) as (Search)
+(UC 1 - Get all exercises) as (GetExercises)
+(UC 2 - Get an exercise) as (GetExercise)
+(UC 3 - Get all training plans) as (GetPlans)
+(UC 4 - Get a training plan) as (GetPlan)
+(UC 5 - Create a training plan) as (CreatePlan)
+(UC 6 - Edit a training plan) as (EditPlan)
+(UC 7 - Delete a training plan) as (DeletePlan)
+(UC 8 - Execute a training plan) as (ExecutePlan)
+(UC 9 - Add an exercise to favorites) as (AddFavorite)
+(UC 10 - Remove an exercise from favorites) as (RemoveFavorite)
+(UC 11 - Get all favorites) as (GetFavorites)
+(UC 12 - Get a favorite) as (GetFavorite)
+(UC 13 - Search exercises) as (Search)
 }
 
-user --> (GetExercises)
-user --> (GetExercise)
-user --> (GetPlans)
-user --> (GetPlan)
-user --> (CreatePlan)
-user --> (EditPlan)
-user --> (DeletePlan)
-user --> (ExecutePlan)
-user --> (AddFavorite)
-user --> (RemoveFavorite)
-user --> (Search)
+user ---> (GetExercises)
+user ---> (GetExercise)
+user ---> (GetPlans)
+user ---> (GetPlan)
+user ---> (CreatePlan)
+user ---> (EditPlan)
+user ---> (DeletePlan)
+user ---> (ExecutePlan)
+user ---> (AddFavorite)
+user ---> (RemoveFavorite)
+user ---> (GetFavorites)
+user ---> (GetFavorite)
+user ---> (Search)
 
 @enduml

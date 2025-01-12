@@ -1,0 +1,18 @@
+@startuml
+
+actor User
+participant System
+
+User -> System: 1. Selects a training plan
+System --> User: 1.1. training plan
+User -> System: 2. Asks to delete training plan
+System --> User: 2.1. Asks for confirmation
+User -> System: 3. Confirms
+alt Traing plan data: true
+    System -> System: 3.1. Deletes training plan
+    System --> User: return success
+else Training plan data: false
+    System --> User: return failure
+end
+
+@enduml

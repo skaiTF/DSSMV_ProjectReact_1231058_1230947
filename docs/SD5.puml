@@ -1,0 +1,36 @@
+@startuml
+
+actor User
+participant plans
+participant createPlan
+participant restDBApiClient
+participant restDB
+
+activate User
+User -> plans: navigation.navigate('createPlan')
+activate plans
+plans --> User: createPlan
+deactivate plans
+User -> createPlan: handleCreatePlan = async ()
+activate createPlan
+createPlan -> restDBApiClient: addTrainingPlan(newPlan)
+deactivate createPlan
+activate restDBApiClient
+restDBApiClient -> restDB: apiClient.post({id, name, exercises, rest})
+activate restDB
+restDB --> restDBApiClient: success
+deactivate restDB
+restDBApiClient --> plans: success
+deactivate restDBApiClient
+activate plans
+plans -> plans: fetchTrainingPlans = async ()
+plans -> restDBApiClient: getTrainingPlans()
+activate restDBApiClient
+restDBApiClient -> restDB: apiClient.get()
+activate restDB
+restDB --> restDBApiClient: success
+deactivate restDB
+restDBApiClient --> plans: success
+deactivate restDBApiClient
+plans --> User: plans
+deactivate plans
